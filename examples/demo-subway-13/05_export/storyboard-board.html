@@ -2,307 +2,621 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>末班地铁的13号乘客 — 虚拟剧组电影级工作台</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23f5f5f7' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%230a84ff'/%3E%3C/svg%3E" />
+<title>末班地铁的13号乘客 — 虚拟剧组 Pro 工作台</title>
 <style>
-  :root { --bg:#090d12; --panel:#131922; --border:#27303d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; }
-  * { box-sizing:border-box; }
-  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.55; }
-  .wrap { max-width:1240px; margin:0 auto; }
-  header { background:linear-gradient(135deg,#131922,#1a2230); border:1px solid var(--border); border-radius:14px; padding:22px 26px; margin-bottom:20px; }
-  .top-bar { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
-  h1 { margin:0 0 8px; font-size:24px; }
-  h2 { font-size:18px; margin:28px 0 12px; border-left:4px solid var(--accent); padding-left:10px; }
-  .meta-line { color:var(--muted); font-size:14px; margin:5px 0; }
-  .swatch { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; color:#fff; margin-right:6px; border:1px solid rgba(255,255,255,.25); text-shadow:0 1px 2px #000; }
-  .progress-pill { background:#1f2d3d; color:#79c0ff; padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600; border:1px solid #2f4b6e; }
-  .curve-card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 18px; margin-bottom:20px; }
-  .curve-title { font-size:13px; color:var(--muted); margin-bottom:6px; font-weight:600; }
-  .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 18px; align-items:center; }
-  .pill-btn { background:#1b222c; color:var(--text); border:1px solid var(--border); border-radius:999px; padding:6px 14px; font-size:12px; cursor:pointer; }
-  .pill-btn.active,.pill-btn:hover { background:#1f6feb; border-color:#1f6feb; color:#fff; }
-  .grid-assets { display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:16px; }
-  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:16px; }
-  .card-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
-  .status-group { margin-left:auto; display:flex; gap:10px; flex-wrap:wrap; }
-  .chk { display:inline-flex; align-items:center; gap:4px; font-size:12px; color:var(--muted); cursor:pointer; }
-  .chk input:checked + span { color:#3fb950; font-weight:600; }
-  .thumb { width:100%; max-height:220px; object-fit:cover; border-radius:8px; border:1px solid var(--border); margin:8px 0; }
-  .badge { background:#238636; color:#fff; padding:2px 8px; border-radius:6px; font-weight:700; font-size:12px; }
-  .badge.accent { background:#1f6feb; }
-  .tag { background:#1c232d; color:var(--muted); padding:2px 8px; border-radius:6px; font-size:12px; border:1px solid var(--border); }
-  .tag.energy { color:#f0b429; border-color:#4d3812; background:#241c0d; }
-  .ref-chip { display:inline-block; background:#1f2d3d; color:#79c0ff; padding:1px 8px; border-radius:999px; font-size:12px; margin-right:4px; }
-  .method-pill { background:#2b2111; color:#f0b429; padding:2px 8px; border-radius:6px; font-size:13px; }
-  .row { margin:8px 0; font-size:14px; }
-  .beats { margin:6px 0 0 18px; padding:0; }
-  .beats li { margin:3px 0; }
-  .sub-label { font-size:12px; color:var(--muted); margin-top:8px; }
-  .prompt-box { background:#090d12; border:1px solid var(--border); border-radius:8px; padding:10px 12px; white-space:pre-wrap; font-size:13px; color:#c9d1d9; margin:6px 0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-  .copy-btn { background:#21262d; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:5px 12px; font-size:12px; cursor:pointer; }
-  .copy-btn:hover { border-color:var(--accent); color:var(--accent); }
-  .primary-btn { background:#238636; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; }
-  .primary-btn:hover { background:#2ea043; }
-  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
-  .mini-box { background:#0c1118; border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:13px; margin-top:8px; }
-  .mini-box p { margin:4px 0 0; color:#c9d1d9; }
-  .meta { font-size:12px; color:var(--muted); margin-top:8px; }
-  @media (max-width:700px) { .grid-2 { grid-template-columns:1fr; } .status-group { margin-left:0; } }
+  :root {
+    --bg: #000000;
+    --panel: #111113;
+    --panel-2: #18181b;
+    --hairline: rgba(255, 255, 255, 0.1);
+    --hairline-strong: rgba(255, 255, 255, 0.18);
+    --ink: #f5f5f7;
+    --muted: #a1a1a6;
+    --dim: #6e6e73;
+    --blue: #0a84ff;
+    --amber: #ff9f0a;
+    --green: #30d158;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-sans); line-height: 1.55;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+    padding-top: env(safe-area-inset-top);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; min-height: 52px; padding: 8px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--muted); transition: color .2s ease;
+  }
+  .back-link:hover { color: #fff; }
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .progress-pill {
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--ink);
+    padding: 5px 12px; border-radius: 999px;
+    background: #1c1c1e; border: 1px solid var(--hairline-strong);
+  }
+  .btn-blue {
+    min-height: 34px; padding: 0 14px; border-radius: 999px;
+    background: var(--blue); color: #fff; border: none;
+    font-size: 12.5px; font-weight: 500; cursor: pointer;
+    transition: opacity .2s ease;
+  }
+  .btn-blue:hover { opacity: 0.88; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px calc(56px + env(safe-area-inset-bottom)); }
+
+  .hero-panel {
+    background: linear-gradient(180deg, #161618 0%, #101012 100%);
+    border: 1px solid var(--hairline); border-radius: 22px;
+    overflow: hidden; margin-bottom: 18px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .lut-bar { display: flex; height: 6px; width: 100%; }
+  .lut-bar span { flex: 1; }
+  .hero-body { padding: clamp(20px, 3vw, 30px); }
+  .panel-kicker {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
+    color: var(--amber); text-transform: uppercase; margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 10px; font-size: clamp(24px, 3.6vw, 36px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; }
+  .meta-line { font-size: 13.5px; color: var(--muted); margin: 4px 0; }
+  .anchor-line {
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: #09090b; border: 1px solid var(--hairline);
+    font-family: var(--font-mono); font-size: 12px; color: #d1d1d6;
+  }
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .hex-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+    padding: 4px 10px; border-radius: 999px; background: #0c0c0e; border: 1px solid var(--hairline);
+  }
+  .hex-chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  .sec { margin-top: 34px; }
+  .sec-head { margin-bottom: 14px; }
+  .sec-code {
+    display: block; font-family: var(--font-mono); font-size: 10.5px;
+    letter-spacing: 0.12em; color: var(--dim); text-transform: uppercase; margin-bottom: 4px;
+  }
+  h2 { margin: 0; font-size: clamp(20px, 2.5vw, 24px); font-weight: 600; letter-spacing: -0.025em; }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--hairline);
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .wave-panel { padding: 16px 20px 10px; }
+
+  .grid-assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  .card-top, .shot-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .id-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .code-badge {
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+    padding: 3px 9px; border-radius: 6px; background: #2c2c2e; color: #fff;
+  }
+  .code-badge.accent { background: var(--blue); }
+  .type-label, .tc-chip {
+    font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+    padding: 3px 8px; border-radius: 6px; background: #0a0a0c; border: 1px solid var(--hairline);
+  }
+  .tc-chip.energy { color: var(--amber); border-color: rgba(255, 159, 10, 0.35); }
+  .card-title, .shot-title { margin: 0 0 10px; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+
+  .status-group { display: flex; gap: 12px; flex-wrap: wrap; }
+  .chk { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--muted); cursor: pointer; min-height: 32px; }
+  .chk input { accent-color: var(--green); width: 15px; height: 15px; }
+  .chk input:checked + span { color: var(--green); font-weight: 500; }
+
+  .thumb { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; border: 1px solid var(--hairline); margin: 8px 0; }
+  .meta-row { font-size: 12.5px; color: var(--muted); margin: 6px 0; }
+  .meta-row span {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+    color: var(--dim); margin-right: 8px;
+  }
+
+  .toolbar {
+    display: flex; gap: 6px; margin: 14px 0 18px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px;
+  }
+  .toolbar::-webkit-scrollbar { display: none; }
+  .filter-pill {
+    flex: 0 0 auto; min-height: 36px; padding: 0 14px; border-radius: 999px;
+    background: #1c1c1e; color: var(--muted); border: 1px solid var(--hairline);
+    font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  }
+  .filter-pill.active { background: #f5f5f7; color: #000; border-color: #f5f5f7; }
+
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .spec-cell {
+    background: #0a0a0c; border: 1px solid var(--hairline); border-radius: 12px; padding: 12px 14px;
+  }
+  .sub-kicker {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+    color: var(--dim); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .chip-wrap { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ref-chip {
+    font-family: var(--font-mono); font-size: 11.5px; color: #64d2ff;
+    padding: 2px 9px; border-radius: 999px; background: rgba(100, 210, 255, 0.1);
+    border: 1px solid rgba(100, 210, 255, 0.25);
+  }
+  .method-text { font-size: 13.5px; color: var(--amber); }
+  .block { margin: 14px 0; }
+  .beats { margin: 4px 0 0 18px; padding: 0; font-size: 13.5px; color: #d1d1d6; }
+  .beats li { margin: 4px 0; }
+  .cell-text { margin: 0; font-size: 13.5px; color: #d1d1d6; }
+
+  .code-box {
+    margin: 0; padding: 12px 14px; border-radius: 10px;
+    background: #070709; border: 1px solid var(--hairline);
+    font-family: var(--font-mono); font-size: 12.5px; color: #e5e5ea;
+    white-space: pre-wrap; word-break: break-word; line-height: 1.6;
+  }
+  .btn-row { margin-top: 8px; display: flex; justify-content: flex-end; }
+  .pill-action {
+    min-height: 36px; padding: 0 14px; border-radius: 999px;
+    background: #2c2c2e; color: #fff; border: 1px solid var(--hairline-strong);
+    font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: background .15s ease;
+  }
+  .pill-action:hover { background: #3a3a3c; }
+  .pill-action.primary { background: var(--blue); border-color: var(--blue); }
+
+  .edit-foot {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--hairline);
+    font-size: 12.5px; color: var(--muted);
+  }
+  .edit-foot span {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+    color: var(--dim); margin-right: 8px;
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px); z-index: 200;
+    background: rgba(245, 245, 247, 0.94); color: #000;
+    padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .22s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 18px 14px calc(48px + env(safe-area-inset-bottom)); }
+    .topbar-inner { padding: 8px 14px; }
+    .grid-assets { grid-template-columns: 1fr; }
+    .spec-grid { grid-template-columns: 1fr; }
+    .btn-row { justify-content: stretch; }
+    .pill-action { width: 100%; min-height: 42px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="top-bar">
-      <div>
-        <h1>🎬 末班地铁的13号乘客 — 虚拟剧组电影级工作台</h1>
-        <div class="meta-line">形态：AI漫剧（韩漫/日漫写实惊悚风） ｜ 画幅：9:16 ｜ 导演风格：今敏（心理惊悚匹配剪辑） + 大卫·芬奇（病态荧光青绿低照度） ｜ 受众：18-30岁喜爱规则怪谈、都市微恐与强反转的短视频年轻观众</div>
-        <div class="meta-line">全局风格锚点：<code>写实成人向心理惊悚日漫电影风格，冷峻写实人物比例，压抑冷绿荧光与深青黑暗部交织猩红警报反光，锐利手绘阴影与清晰线条，高对比悬疑氛围，无文字无水印</code></div>
-      </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
-        <span id="progressPill" class="progress-pill">生产进度：0%</span>
-        <button class="primary-btn" onclick="copyBatch()">📋 一键复制整集投产 Prompt 包</button>
-      </div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-link" href="./index.html">‹ 返回官网</a>
+    <div class="topbar-right">
+      <span id="progressPill" class="progress-pill">0%</span>
+      <button class="btn-blue" onclick="copyBatch()">复制整集批量 Prompt</button>
     </div>
-    <div style="margin-top:12px"><span class="swatch" style="background:#141E22" title="#141E22">#141E22</span><span class="swatch" style="background:#1A4D3E" title="#1A4D3E">#1A4D3E</span><span class="swatch" style="background:#2E3B4E" title="#2E3B4E">#2E3B4E</span><span class="swatch" style="background:#C82829" title="#C82829">#C82829</span></div>
-  </header>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero-panel">
+    <div class="lut-bar"><span style="background:#141E22"></span><span style="background:#1A4D3E"></span><span style="background:#2E3B4E"></span><span style="background:#C82829"></span></div>
+    <div class="hero-body">
+      <div class="panel-kicker">VIRTUAL FILM CREW · PRO WORKBENCH</div>
+      <h1>末班地铁的13号乘客</h1>
+      <div class="meta-line">AI漫剧（韩漫/日漫写实惊悚风） ｜ 9:16 ｜ 导演风格：今敏（心理惊悚匹配剪辑） + 大卫·芬奇（病态荧光青绿低照度）</div>
+      <div class="meta-line">目标受众：18-30岁喜爱规则怪谈、都市微恐与强反转的短视频年轻观众</div>
+      <div class="anchor-line">写实成人向心理惊悚日漫电影风格，冷峻写实人物比例，压抑冷绿荧光与深青黑暗部交织猩红警报反光，锐利手绘阴影与清晰线条，高对比悬疑氛围，无文字无水印</div>
+      <div class="swatches"><span class="hex-chip"><i style="background:#141E22"></i>#141E22</span><span class="hex-chip"><i style="background:#1A4D3E"></i>#1A4D3E</span><span class="hex-chip"><i style="background:#2E3B4E"></i>#2E3B4E</span><span class="hex-chip"><i style="background:#C82829"></i>#C82829</span></div>
+    </div>
+  </section>
 
   
-    <div class="curve-card">
-      <div class="curve-title">💓 情绪心电图（Emotional Heartbeat Curve · 1–10 能量曲线）</div>
-      <svg viewBox="0 0 760 140" width="100%" height="140" role="img" aria-label="Emotional Heartbeat Curve">
+    <section class="panel wave-panel">
+      <div class="panel-kicker">EMOTIONAL HEARTBEAT CURVE · 01–10 TELEMETRY</div>
+      <svg viewBox="0 0 820 148" width="100%" height="148" role="img" aria-label="Emotional Heartbeat Curve">
         <defs>
           <linearGradient id="hbGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ff6b6b" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#58a6ff" stop-opacity="0.02"/>
+            <stop offset="0%" stop-color="#ff9f0a" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
           </linearGradient>
         </defs>
-        <line x1="42" y1="118" x2="718" y2="118" stroke="#30363d" stroke-dasharray="4 4"/>
-        <line x1="42" y1="70.0" x2="718" y2="70.0" stroke="#21262d" stroke-dasharray="3 3"/>
-        <polygon points="42.0,118 42.0,64.7 267.3,86.0 492.7,54.0 718.0,22.0 718.0,118" fill="url(#hbGrad)" />
-        <polyline points="42.0,64.7 267.3,86.0 492.7,54.0 718.0,22.0" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="42.0" cy="64.7" r="5" fill="#58a6ff" stroke="#0d1117" stroke-width="2" /><text x="42.0" y="54.7" fill="#e6edf3" font-size="11" text-anchor="middle">S01 (6)</text><circle cx="267.3" cy="86.0" r="5" fill="#58a6ff" stroke="#0d1117" stroke-width="2" /><text x="267.3" y="76.0" fill="#e6edf3" font-size="11" text-anchor="middle">S02 (4)</text><circle cx="492.7" cy="54.0" r="5" fill="#f0b429" stroke="#0d1117" stroke-width="2" /><text x="492.7" y="44.0" fill="#e6edf3" font-size="11" text-anchor="middle">S03 (7)</text><circle cx="718.0" cy="22.0" r="5" fill="#ff6b6b" stroke="#0d1117" stroke-width="2" /><text x="718.0" y="12.0" fill="#e6edf3" font-size="11" text-anchor="middle">S04 (10)</text>
+        <line x1="46" y1="124" x2="774" y2="124" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 4"/>
+        <line x1="46" y1="74.0" x2="774" y2="74.0" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+        <polygon points="46.0,124 46.0,68.4 288.7,90.7 531.3,57.3 774.0,24.0 774.0,124" fill="url(#hbGrad)" />
+        <polyline points="46.0,68.4 288.7,90.7 531.3,57.3 774.0,24.0" fill="none" stroke="#f5f5f7" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="46.0" cy="68.4" r="4.5" fill="#f5f5f7" stroke="#0b0b0d" stroke-width="2" /><text x="46.0" y="57.4" fill="#d1d1d6" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">S01 · 6</text><circle cx="288.7" cy="90.7" r="4.5" fill="#f5f5f7" stroke="#0b0b0d" stroke-width="2" /><text x="288.7" y="79.7" fill="#d1d1d6" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">S02 · 4</text><circle cx="531.3" cy="57.3" r="4.5" fill="#ff9f0a" stroke="#0b0b0d" stroke-width="2" /><text x="531.3" y="46.3" fill="#d1d1d6" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">S03 · 7</text><circle cx="774.0" cy="24.0" r="4.5" fill="#ff453a" stroke="#0b0b0d" stroke-width="2" /><text x="774.0" y="13.0" fill="#d1d1d6" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">S04 · 10</text>
       </svg>
-    </div>
+    </section>
 
-  <h2>🎨 锁定资产库（人物三视图 / 场景三视图 / 道具）</h2>
-  <div class="grid-assets">
-        <div class="card asset-card">
-          <div class="card-head">
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-code">ASSET CANON · 5 ITEMS</span>
+      <h2>锁定资产库（三视图与派生状态）</h2>
+    </div>
+    <div class="grid-assets">
+        <article class="panel asset-card">
+          <div class="card-top">
+            <div class="id-wrap">
+              <span class="code-badge">CH-01</span>
+              <span class="type-label">character</span>
+            </div>
             <label class="chk"><input type="checkbox" data-key="asset_CH-01" onchange="saveCheck(this)"/> <span>已出图</span></label>
-            <span class="badge">CH-01</span><span class="tag">character</span><strong>林默三视图</strong>
           </div>
+          <h3 class="card-title">林默三视图</h3>
           
-          <div class="meta"><b>文件位：</b><code>01_assets/CH-01_林默三视图.png</code></div>
-          <div class="meta"><b>🔊 音色锁定：</b>24岁疲惫低沉青年男声，内心独白带轻微空旷混响，语速偏慢带克制呼吸气口</div>
-          <pre class="prompt-box">角色三视图设定表（正面全身、侧面全身、背面全身，自然A字站姿，纯浅灰色中性背景，均匀平光无杂影）。24岁东亚青年男性，瘦削冷峻脸型，略乱黑色碎发，浅黑眼圈，细框银边眼镜，身穿深灰色褶皱西装外套、松垮黑领带、白色衬衫、黑色长裤与皮鞋，背黑色双肩包。三视角五官发型服装细节完全一致。写实成人向心理惊悚日漫电影风格 --ar 16:9</pre>
-          <button class="copy-btn" onclick="copyPrev(this)">复制三视图 Prompt</button>
-        </div>
-        <div class="card asset-card">
-          <div class="card-head">
+          <div class="meta-row"><span>ASSET PATH</span><code>01_assets/CH-01_林默三视图.png</code></div>
+          <div class="meta-row"><span>VOICE LOCK</span>24岁疲惫低沉青年男声，内心独白带轻微空旷混响，语速偏慢带克制呼吸气口</div>
+          <pre class="code-box">角色三视图设定表（正面全身、侧面全身、背面全身，自然A字站姿，纯浅灰色中性背景，均匀平光无杂影）。24岁东亚青年男性，瘦削冷峻脸型，略乱黑色碎发，浅黑眼圈，细框银边眼镜，身穿深灰色褶皱西装外套、松垮黑领带、白色衬衫、黑色长裤与皮鞋，背黑色双肩包。三视角五官发型服装细节完全一致。写实成人向心理惊悚日漫电影风格 --ar 16:9</pre>
+          <div class="btn-row"><button class="pill-action" onclick="copyPrev(this)">复制三视图 Prompt</button></div>
+        </article>
+        <article class="panel asset-card">
+          <div class="card-top">
+            <div class="id-wrap">
+              <span class="code-badge">CH-01B</span>
+              <span class="type-label">character-expression</span>
+            </div>
             <label class="chk"><input type="checkbox" data-key="asset_CH-01B" onchange="saveCheck(this)"/> <span>已出图</span></label>
-            <span class="badge">CH-01B</span><span class="tag">character-expression</span><strong>林默惊恐表情派生卡</strong>
           </div>
+          <h3 class="card-title">林默惊恐表情派生卡</h3>
           
-          <div class="meta"><b>文件位：</b><code>01_assets/CH-01B_林默惊恐卡.png</code></div>
+          <div class="meta-row"><span>ASSET PATH</span><code>01_assets/CH-01B_林默惊恐卡.png</code></div>
           
-          <pre class="prompt-box">参考@CH-01_林默三视图，近景正面特写，瞳孔骤缩，冷汗顺太阳穴滑落，嘴微张屏住呼吸，惊恐僵硬神情，纯灰平光背景，同款细框眼镜与深灰西装领口。写实成人向心理惊悚日漫电影风格 --ar 3:4</pre>
-          <button class="copy-btn" onclick="copyPrev(this)">复制三视图 Prompt</button>
-        </div>
-        <div class="card asset-card">
-          <div class="card-head">
+          <pre class="code-box">参考@CH-01_林默三视图，近景正面特写，瞳孔骤缩，冷汗顺太阳穴滑落，嘴微张屏住呼吸，惊恐僵硬神情，纯灰平光背景，同款细框眼镜与深灰西装领口。写实成人向心理惊悚日漫电影风格 --ar 3:4</pre>
+          <div class="btn-row"><button class="pill-action" onclick="copyPrev(this)">复制三视图 Prompt</button></div>
+        </article>
+        <article class="panel asset-card">
+          <div class="card-top">
+            <div class="id-wrap">
+              <span class="code-badge">SC-01</span>
+              <span class="type-label">scene</span>
+            </div>
             <label class="chk"><input type="checkbox" data-key="asset_SC-01" onchange="saveCheck(this)"/> <span>已出图</span></label>
-            <span class="badge">SC-01</span><span class="tag">scene</span><strong>末班地铁车厢三视图</strong>
           </div>
+          <h3 class="card-title">末班地铁车厢三视图</h3>
           
-          <div class="meta"><b>文件位：</b><code>01_assets/SC-01_地铁车厢三视图.png</code></div>
+          <div class="meta-row"><span>ASSET PATH</span><code>01_assets/SC-01_地铁车厢三视图.png</code></div>
           
-          <pre class="prompt-box">空无一人的老旧凌晨地铁车厢内部三视图建筑概念设定表（1.正面纵深全景、2.侧面反向机位展示对面车门与漆黑反光车窗、3.高角度四分之三俯视空间布局图）。三视角空间结构、绿色金属长椅、不锈钢竖杆扶手、车门上方黑色LED电子屏位置完全一致，冷绿荧光顶灯微弱照明，写实成人向心理惊悚日漫电影风格 --ar 16:9</pre>
-          <button class="copy-btn" onclick="copyPrev(this)">复制三视图 Prompt</button>
-        </div>
-        <div class="card asset-card">
-          <div class="card-head">
+          <pre class="code-box">空无一人的老旧凌晨地铁车厢内部三视图建筑概念设定表（1.正面纵深全景、2.侧面反向机位展示对面车门与漆黑反光车窗、3.高角度四分之三俯视空间布局图）。三视角空间结构、绿色金属长椅、不锈钢竖杆扶手、车门上方黑色LED电子屏位置完全一致，冷绿荧光顶灯微弱照明，写实成人向心理惊悚日漫电影风格 --ar 16:9</pre>
+          <div class="btn-row"><button class="pill-action" onclick="copyPrev(this)">复制三视图 Prompt</button></div>
+        </article>
+        <article class="panel asset-card">
+          <div class="card-top">
+            <div class="id-wrap">
+              <span class="code-badge">SC-01B</span>
+              <span class="type-label">scene-state</span>
+            </div>
             <label class="chk"><input type="checkbox" data-key="asset_SC-01B" onchange="saveCheck(this)"/> <span>已出图</span></label>
-            <span class="badge">SC-01B</span><span class="tag">scene-state</span><strong>地铁车厢红灯异变子态</strong>
           </div>
+          <h3 class="card-title">地铁车厢红灯异变子态</h3>
           
-          <div class="meta"><b>文件位：</b><code>01_assets/SC-01B_地铁红灯异变态.png</code></div>
+          <div class="meta-row"><span>ASSET PATH</span><code>01_assets/SC-01B_地铁红灯异变态.png</code></div>
           
-          <pre class="prompt-box">保持@SC-01_地铁车厢三视图空间结构完全不变，车厢主荧光灯全部熄灭，仅剩顶部紧急红色警示灯闪烁，暗部阴影深沉压迫，车窗玻璃呈镜面般漆黑反光。写实成人向心理惊悚日漫电影风格 --ar 16:9</pre>
-          <button class="copy-btn" onclick="copyPrev(this)">复制三视图 Prompt</button>
-        </div>
-        <div class="card asset-card">
-          <div class="card-head">
+          <pre class="code-box">保持@SC-01_地铁车厢三视图空间结构完全不变，车厢主荧光灯全部熄灭，仅剩顶部紧急红色警示灯闪烁，暗部阴影深沉压迫，车窗玻璃呈镜面般漆黑反光。写实成人向心理惊悚日漫电影风格 --ar 16:9</pre>
+          <div class="btn-row"><button class="pill-action" onclick="copyPrev(this)">复制三视图 Prompt</button></div>
+        </article>
+        <article class="panel asset-card">
+          <div class="card-top">
+            <div class="id-wrap">
+              <span class="code-badge">P-01</span>
+              <span class="type-label">prop</span>
+            </div>
             <label class="chk"><input type="checkbox" data-key="asset_P-01" onchange="saveCheck(this)"/> <span>已出图</span></label>
-            <span class="badge">P-01</span><span class="tag">prop</span><strong>车门LED人数电子屏</strong>
           </div>
+          <h3 class="card-title">车门LED人数电子屏</h3>
           
-          <div class="meta"><b>文件位：</b><code>01_assets/P-01_电子屏.png</code></div>
+          <div class="meta-row"><span>ASSET PATH</span><code>01_assets/P-01_电子屏.png</code></div>
           
-          <pre class="prompt-box">地铁车门上方黑色LED电子屏特写，猩红像素数字显示“乘客：13 / 上限：12”，冷黑金属边框，无其他多余杂字。写实成人向心理惊悚日漫电影风格 --ar 16:9</pre>
-          <button class="copy-btn" onclick="copyPrev(this)">复制三视图 Prompt</button>
-        </div></div>
+          <pre class="code-box">地铁车门上方黑色LED电子屏特写，猩红像素数字显示“乘客：13 / 上限：12”，冷黑金属边框，无其他多余杂字。写实成人向心理惊悚日漫电影风格 --ar 16:9</pre>
+          <div class="btn-row"><button class="pill-action" onclick="copyPrev(this)">复制三视图 Prompt</button></div>
+        </article></div>
+  </section>
 
   
-        <section>
-          <h2>🧩 3×3 九宫格连贯分镜垫图（一图锁死全片光影色调）</h2>
-          <div class="card">
-            <pre class="prompt-box">引用@CH-01、@SC-01、@SC-01B、@P-01。A cohesive 3x3 nine-panel cinematic storyboard contact sheet (3 rows x 3 columns, thin clean black borders, no panel numbers, no text, no speech bubbles), all 9 panels strictly sharing identical character face, outfit, color grading and lighting: Row 1: LED screen glowing red 13 | tired office worker leaning by metro door | wide empty midnight metro car; Row 2: man snapping awake under flickering green light | over-the-shoulder empty seats silhouettes | sudden blackout switching to crimson emergency light; Row 3: tense close-up sweat sliding down temple | mirror window reflection with pale smiling shadow behind left shoulder | pale hand resting on left shoulder in eerie red glow. 写实成人向心理惊悚日漫电影风格 --ar 9:16</pre>
-            <button class="copy-btn" onclick="copyPrev(this)">复制九宫格 Prompt</button>
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-code">CONTACT SHEET · 3×3</span>
+            <h2>九宫格连贯分镜垫图</h2>
+          </div>
+          <div class="panel">
+            <pre class="code-box">引用@CH-01、@SC-01、@SC-01B、@P-01。A cohesive 3x3 nine-panel cinematic storyboard contact sheet (3 rows x 3 columns, thin clean black borders, no panel numbers, no text, no speech bubbles), all 9 panels strictly sharing identical character face, outfit, color grading and lighting: Row 1: LED screen glowing red 13 | tired office worker leaning by metro door | wide empty midnight metro car; Row 2: man snapping awake under flickering green light | over-the-shoulder empty seats silhouettes | sudden blackout switching to crimson emergency light; Row 3: tense close-up sweat sliding down temple | mirror window reflection with pale smiling shadow behind left shoulder | pale hand resting on left shoulder in eerie red glow. 写实成人向心理惊悚日漫电影风格 --ar 9:16</pre>
+            <div class="btn-row"><button class="pill-action" onclick="copyPrev(this)">复制九宫格 Prompt</button></div>
           </div>
         </section>
 
-  <h2>📐 导演逻辑 7 项规范分镜卡（共 4 镜 · 总计 16.0s）</h2>
-  <div class="toolbar">
-    <span style="font-size:12px;color:var(--muted)">按连戏方法筛选：</span>
-    <button class="pill-btn active" onclick="filterShots('all', this)">全部镜头 (4)</button>
-    <button class="pill-btn" onclick="filterShots('i2v', this)">首帧参考 I2V</button>
-    <button class="pill-btn" onclick="filterShots('multi-ref', this)">多图全能参考</button>
-    <button class="pill-btn" onclick="filterShots('first-last', this)">首尾帧参考</button>
-    <button class="pill-btn" onclick="filterShots('last-frame', this)">尾帧参考/承接</button>
-  </div>
-  
-        <div class="card shot-card" data-method="i2v">
-          <div class="card-head">
-            <span class="badge accent">S01</span>
-            <span class="tag">0.0s – 3.0s (3.0s)</span>
-            <span class="tag energy">能级 6/10</span>
-            <strong>特写 · 微仰拍 · 轻微手持抖动推近</strong>
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-code">SHOT SPECIFICATION · 4 SHOTS · 16.0S</span>
+      <h2>导演逻辑七项规范分镜卡</h2>
+    </div>
+    <div class="toolbar" role="tablist" aria-label="按连戏方法筛选">
+      <button class="filter-pill active" onclick="filterShots('all', this)">全部镜头 (4)</button>
+      <button class="filter-pill" onclick="filterShots('i2v', this)">首帧参考 I2V</button>
+      <button class="filter-pill" onclick="filterShots('multi-ref', this)">多图全能参考</button>
+      <button class="filter-pill" onclick="filterShots('first-last', this)">首尾帧参考</button>
+      <button class="filter-pill" onclick="filterShots('last-frame', this)">尾帧参考 / 承接</button>
+    </div>
+    
+        <article class="panel shot-card" data-method="i2v">
+          <div class="shot-head">
+            <div class="id-wrap">
+              <span class="code-badge accent">S01</span>
+              <span class="tc-chip">00.0s – 03.0s · 3.0s</span>
+              <span class="tc-chip energy">ENERGY 6/10</span>
+            </div>
             <div class="status-group">
               <label class="chk"><input type="checkbox" data-key="kf_S01" onchange="saveCheck(this)"/> <span>静帧</span></label>
               <label class="chk"><input type="checkbox" data-key="draft_S01" onchange="saveCheck(this)"/> <span>样片</span></label>
               <label class="chk"><input type="checkbox" data-key="hd_S01" onchange="saveCheck(this)"/> <span>高清定稿</span></label>
             </div>
           </div>
-          <div class="row"><b>1. 调用资产：</b><span class="ref-chip">@P-01</span> <span class="ref-chip">@SC-01</span></div>
-          <div class="row"><b>2. 连戏生成方法：</b><span class="method-pill">首帧参考（图生视频 I2V）｜先跑 480P 样片锁清晰度再高清渲染</span></div>
-          <div class="row"><b>3. 逐秒动态与场景变换：</b><ul class="beats"><li>00:00–00:01：车厢随列车行驶轻微颠簸，LED电子屏微弱闪烁</li><li>00:01–00:02：顶部冷绿荧光灯骤闪电流，数字骤然跳亮泛起诡异红晕</li><li>00:02–00:03：镜头轻微手持抖动向前推近屏幕，冷绿与猩红光影反差拉满</li></ul></div>
-          <div class="row"><b>4. 生成提示词：</b>
-          <div class="sub-label">静帧关键帧 Prompt</div>
-          <pre class="prompt-box">引用@P-01、@SC-01，竖屏9:16仰拍特写，老旧地铁车门上方黑色LED电子屏显示猩红数字13/12，冷绿荧光灯映照金属边框，无文字无水印。</pre>
-          <button class="copy-btn" onclick="copyPrev(this)">复制静帧 Prompt</button>
-            <div class="sub-label">视频动态 Prompt</div>
-            <pre class="prompt-box">不要背景音乐，不要字幕，开场不要黑屏。引用@P-01、@SC-01。00:00-00:01 地铁车门上方LED电子屏随列车行驶轻微震动；00:01-00:02 顶部冷绿荧光灯猛地闪烁电流，屏幕红字骤然跳动变亮并泛起诡异红晕；00:02-00:03 摄影机轻微手持抖动缓慢向前推近屏幕。写实成人向心理惊悚日漫风格。</pre>
-            <button class="copy-btn" onclick="copyPrev(this)">复制视频 Prompt</button>
+          <h3 class="shot-title">特写 · 微仰拍 · 轻微手持抖动推近</h3>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="sub-kicker">01 · BOUND ASSETS</div>
+              <div class="chip-wrap"><span class="ref-chip">@P-01</span> <span class="ref-chip">@SC-01</span></div>
+            </div>
+            <div class="spec-cell">
+              <div class="sub-kicker">02 · CONTINUITY METHOD</div>
+              <div class="method-text">首帧参考（图生视频 I2V）｜先跑 480P 样片锁清晰度再高清渲染</div>
+            </div>
           </div>
-          <div class="grid-2">
-            <div class="mini-box"><b>5. 人物台词</b><p>地铁广播（冰冷机械、毫无波澜）：“欢迎乘坐末班车，本节车厢实载活人——十二位。”</p></div>
-            <div class="mini-box"><b>6. 音色生成设定</b><p>冰冷平淡都市地铁电子播报女声，叠加老旧喇叭电话滤镜与轻微滋滋电流杂音，尾音“十二位”语速放慢半拍</p></div>
+
+          <div class="block">
+            <div class="sub-kicker">03 · SECOND-BY-SECOND ACTION &amp; SCENE CHANGE</div>
+            <ul class="beats"><li>00:00–00:01：车厢随列车行驶轻微颠簸，LED电子屏微弱闪烁</li><li>00:01–00:02：顶部冷绿荧光灯骤闪电流，数字骤然跳亮泛起诡异红晕</li><li>00:02–00:03：镜头轻微手持抖动向前推近屏幕，冷绿与猩红光影反差拉满</li></ul>
           </div>
-          <div class="mini-box">
-            <b>7. 音效与配乐生成</b>
-            <p><b>底噪：</b>凌晨地下隧道沉闷低频轨道轰隆声（-30dB）<br/><b>SFX：</b>00:01 荧光灯电流短路啪嗒爆裂声；00:01.5 尖锐电子提示音嘀<br/><b>BGM：</b>极低频压迫感悬疑嗡鸣（Dark Drone）渐入（-24dB）</p>
+
+          <div class="block">
+            <div class="sub-kicker">04 · GENERATION PROMPTS</div>
+            
+          <div class="sub-kicker">KEYFRAME PROMPT</div>
+          <pre class="code-box">引用@P-01、@SC-01，竖屏9:16仰拍特写，老旧地铁车门上方黑色LED电子屏显示猩红数字13/12，冷绿荧光灯映照金属边框，无文字无水印。</pre>
+          <div class="btn-row"><button class="pill-action" onclick="copyPrev(this)">复制静帧 Prompt</button></div>
+            <div class="sub-kicker" style="margin-top:12px;">VIDEO MOTION PROMPT</div>
+            <pre class="code-box">不要背景音乐，不要字幕，开场不要黑屏。引用@P-01、@SC-01。00:00-00:01 地铁车门上方LED电子屏随列车行驶轻微震动；00:01-00:02 顶部冷绿荧光灯猛地闪烁电流，屏幕红字骤然跳动变亮并泛起诡异红晕；00:02-00:03 摄影机轻微手持抖动缓慢向前推近屏幕。写实成人向心理惊悚日漫风格。</pre>
+            <div class="btn-row"><button class="pill-action primary" onclick="copyPrev(this)">复制视频 Prompt</button></div>
           </div>
-          <div class="meta"><b>✂️ 剪辑备注：</b>掐头0.3s去尾0.3s，结尾接J-Cut广播尾音延入S02前0.5s</div>
-        </div>
-        <div class="card shot-card" data-method="multi-ref">
-          <div class="card-head">
-            <span class="badge accent">S02</span>
-            <span class="tag">3.0s – 7.0s (4.0s)</span>
-            <span class="tag energy">能级 4/10</span>
-            <strong>中景 · 平视 · 缓慢平稳推进</strong>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="sub-kicker">05 · DIALOGUE &amp; PERFORMANCE</div>
+              <p class="cell-text">地铁广播（冰冷机械、毫无波澜）：“欢迎乘坐末班车，本节车厢实载活人——十二位。”</p>
+            </div>
+            <div class="spec-cell">
+              <div class="sub-kicker">06 · VOICE TIMBRE SPEC</div>
+              <p class="cell-text">冰冷平淡都市地铁电子播报女声，叠加老旧喇叭电话滤镜与轻微滋滋电流杂音，尾音“十二位”语速放慢半拍</p>
+            </div>
+          </div>
+
+          <div class="spec-cell" style="margin-top:10px;">
+            <div class="sub-kicker">07 · AMBIENCE / SFX / BGM</div>
+            <p class="cell-text"><b>底噪：</b>凌晨地下隧道沉闷低频轨道轰隆声（-30dB）<br/><b>SFX：</b>00:01 荧光灯电流短路啪嗒爆裂声；00:01.5 尖锐电子提示音嘀<br/><b>BGM：</b>极低频压迫感悬疑嗡鸣（Dark Drone）渐入（-24dB）</p>
+          </div>
+
+          <div class="edit-foot"><span>EDIT NOTE</span>掐头0.3s去尾0.3s，结尾接J-Cut广播尾音延入S02前0.5s</div>
+        </article>
+        <article class="panel shot-card" data-method="multi-ref">
+          <div class="shot-head">
+            <div class="id-wrap">
+              <span class="code-badge accent">S02</span>
+              <span class="tc-chip">03.0s – 07.0s · 4.0s</span>
+              <span class="tc-chip energy">ENERGY 4/10</span>
+            </div>
             <div class="status-group">
               <label class="chk"><input type="checkbox" data-key="kf_S02" onchange="saveCheck(this)"/> <span>静帧</span></label>
               <label class="chk"><input type="checkbox" data-key="draft_S02" onchange="saveCheck(this)"/> <span>样片</span></label>
               <label class="chk"><input type="checkbox" data-key="hd_S02" onchange="saveCheck(this)"/> <span>高清定稿</span></label>
             </div>
           </div>
-          <div class="row"><b>1. 调用资产：</b><span class="ref-chip">@CH-01</span> <span class="ref-chip">@SC-01</span></div>
-          <div class="row"><b>2. 连戏生成方法：</b><span class="method-pill">多图全能参考（Multi-Ref I2V）｜先 480P 样片确认西装与神态连戏，结尾留侧头姿态给 S03</span></div>
-          <div class="row"><b>3. 逐秒动态与场景变换：</b><ul class="beats"><li>00:00–00:01：林默闭眼疲惫靠在地铁门旁，微乱黑发与领带随列车轻晃</li><li>00:01–00:02：听到广播报数，睫毛微颤后猛地睁开双眼，眼神瞬间清醒警觉</li><li>00:02–00:04：林默直起身转头扫视空荡车厢，镜头平稳推进，顶灯冷光掠过细框眼镜片</li></ul></div>
-          <div class="row"><b>4. 生成提示词：</b>
-          <div class="sub-label">静帧关键帧 Prompt</div>
-          <pre class="prompt-box">引用@CH-01、@SC-01，竖屏9:16中景平视，林默闭眼靠在地铁金属门旁，冷绿荧光顶灯照明，写实成人向心理惊悚日漫电影风格，无文字无水印。</pre>
-          <button class="copy-btn" onclick="copyPrev(this)">复制静帧 Prompt</button>
-            <div class="sub-label">视频动态 Prompt</div>
-            <pre class="prompt-box">不要背景音乐，不要字幕，开场不要黑屏。引用@CH-01、@SC-01。竖屏9:16中景平视，00:00-00:01 林默低头闭眼随列车轻微晃动；00:01-00:02 他猛地睁开双眼神情警觉；00:02-00:04 他微微直起身转头扫视车厢内部，摄影机缓慢平稳向前推近，顶灯冷绿光芒掠过细框眼镜片。写实成人向心理惊悚日漫风格。</pre>
-            <button class="copy-btn" onclick="copyPrev(this)">复制视频 Prompt</button>
+          <h3 class="shot-title">中景 · 平视 · 缓慢平稳推进</h3>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="sub-kicker">01 · BOUND ASSETS</div>
+              <div class="chip-wrap"><span class="ref-chip">@CH-01</span> <span class="ref-chip">@SC-01</span></div>
+            </div>
+            <div class="spec-cell">
+              <div class="sub-kicker">02 · CONTINUITY METHOD</div>
+              <div class="method-text">多图全能参考（Multi-Ref I2V）｜先 480P 样片确认西装与神态连戏，结尾留侧头姿态给 S03</div>
+            </div>
           </div>
-          <div class="grid-2">
-            <div class="mini-box"><b>5. 人物台词</b><p>林默（内心独白、疑惑发紧）：“加上我……明明只有十二个人。”</p></div>
-            <div class="mini-box"><b>6. 音色生成设定</b><p>24岁疲惫低沉青年男声，内心独白加轻微空旷混响，停顿自然，尾音紧张发紧（不对口型）</p></div>
+
+          <div class="block">
+            <div class="sub-kicker">03 · SECOND-BY-SECOND ACTION &amp; SCENE CHANGE</div>
+            <ul class="beats"><li>00:00–00:01：林默闭眼疲惫靠在地铁门旁，微乱黑发与领带随列车轻晃</li><li>00:01–00:02：听到广播报数，睫毛微颤后猛地睁开双眼，眼神瞬间清醒警觉</li><li>00:02–00:04：林默直起身转头扫视空荡车厢，镜头平稳推进，顶灯冷光掠过细框眼镜片</li></ul>
           </div>
-          <div class="mini-box">
-            <b>7. 音效与配乐生成</b>
-            <p><b>底噪：</b>延续S01地下铁低频轰鸣与车厢金属共振声<br/><b>SFX：</b>00:01.2 轻微西装摩擦起身声 + 急促轻吸气声<br/><b>BGM：</b>80 BPM 低频心跳鼓点缓慢切入（-22dB）</p>
+
+          <div class="block">
+            <div class="sub-kicker">04 · GENERATION PROMPTS</div>
+            
+          <div class="sub-kicker">KEYFRAME PROMPT</div>
+          <pre class="code-box">引用@CH-01、@SC-01，竖屏9:16中景平视，林默闭眼靠在地铁金属门旁，冷绿荧光顶灯照明，写实成人向心理惊悚日漫电影风格，无文字无水印。</pre>
+          <div class="btn-row"><button class="pill-action" onclick="copyPrev(this)">复制静帧 Prompt</button></div>
+            <div class="sub-kicker" style="margin-top:12px;">VIDEO MOTION PROMPT</div>
+            <pre class="code-box">不要背景音乐，不要字幕，开场不要黑屏。引用@CH-01、@SC-01。竖屏9:16中景平视，00:00-00:01 林默低头闭眼随列车轻微晃动；00:01-00:02 他猛地睁开双眼神情警觉；00:02-00:04 他微微直起身转头扫视车厢内部，摄影机缓慢平稳向前推近，顶灯冷绿光芒掠过细框眼镜片。写实成人向心理惊悚日漫风格。</pre>
+            <div class="btn-row"><button class="pill-action primary" onclick="copyPrev(this)">复制视频 Prompt</button></div>
           </div>
-          <div class="meta"><b>✂️ 剪辑备注：</b>掐头0.3s，起身段1.15x微加速去AI慢动作粘滞感，转头一半动作切点硬切S03</div>
-        </div>
-        <div class="card shot-card" data-method="first-last">
-          <div class="card-head">
-            <span class="badge accent">S03</span>
-            <span class="tag">7.0s – 12.0s (5.0s)</span>
-            <span class="tag energy">能级 7/10</span>
-            <strong>近景 · 平视 · 缓推聚焦视线</strong>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="sub-kicker">05 · DIALOGUE &amp; PERFORMANCE</div>
+              <p class="cell-text">林默（内心独白、疑惑发紧）：“加上我……明明只有十二个人。”</p>
+            </div>
+            <div class="spec-cell">
+              <div class="sub-kicker">06 · VOICE TIMBRE SPEC</div>
+              <p class="cell-text">24岁疲惫低沉青年男声，内心独白加轻微空旷混响，停顿自然，尾音紧张发紧（不对口型）</p>
+            </div>
+          </div>
+
+          <div class="spec-cell" style="margin-top:10px;">
+            <div class="sub-kicker">07 · AMBIENCE / SFX / BGM</div>
+            <p class="cell-text"><b>底噪：</b>延续S01地下铁低频轰鸣与车厢金属共振声<br/><b>SFX：</b>00:01.2 轻微西装摩擦起身声 + 急促轻吸气声<br/><b>BGM：</b>80 BPM 低频心跳鼓点缓慢切入（-22dB）</p>
+          </div>
+
+          <div class="edit-foot"><span>EDIT NOTE</span>掐头0.3s，起身段1.15x微加速去AI慢动作粘滞感，转头一半动作切点硬切S03</div>
+        </article>
+        <article class="panel shot-card" data-method="first-last">
+          <div class="shot-head">
+            <div class="id-wrap">
+              <span class="code-badge accent">S03</span>
+              <span class="tc-chip">07.0s – 12.0s · 5.0s</span>
+              <span class="tc-chip energy">ENERGY 7/10</span>
+            </div>
             <div class="status-group">
               <label class="chk"><input type="checkbox" data-key="kf_S03" onchange="saveCheck(this)"/> <span>静帧</span></label>
               <label class="chk"><input type="checkbox" data-key="draft_S03" onchange="saveCheck(this)"/> <span>样片</span></label>
               <label class="chk"><input type="checkbox" data-key="hd_S03" onchange="saveCheck(this)"/> <span>高清定稿</span></label>
             </div>
           </div>
-          <div class="row"><b>1. 调用资产：</b><span class="ref-chip">@CH-01</span> <span class="ref-chip">@SC-01</span> <span class="ref-chip">@SC-01B</span> <span class="ref-chip">@S02_lastframe</span></div>
-          <div class="row"><b>2. 连戏生成方法：</b><span class="method-pill">首尾帧参考（双图约束）｜以@S02_lastframe作首帧、红灯异变望窗静帧作尾帧，精准完成断电光影突变</span></div>
-          <div class="row"><b>3. 逐秒动态与场景变换：</b><ul class="beats"><li>00:00–00:02：冷绿车厢主灯剧烈明暗频闪两次，林默神色骤紧</li><li>00:02–00:03：主灯彻底熄灭陷入0.3s漆黑，顶部猩红应急灯骤亮，氛围秒切压迫暗红</li><li>00:03–00:05：红光笼罩半张脸，林默察觉身后异样僵硬缓慢转头死盯漆黑反光车窗</li></ul></div>
-          <div class="row"><b>4. 生成提示词：</b>
-          <div class="sub-label">静帧关键帧 Prompt</div>
-          <pre class="prompt-box">引用@CH-01B、@SC-01B，竖屏9:16近景尾帧设定，林默在闪烁猩红应急灯光下僵硬侧头死盯身侧漆黑反光车窗，半张脸沉入阴影，无文字无水印。</pre>
-          <button class="copy-btn" onclick="copyPrev(this)">复制静帧 Prompt</button>
-            <div class="sub-label">视频动态 Prompt</div>
-            <pre class="prompt-box">不要背景音乐，不要字幕，开场不要黑屏。严格从首帧冷绿荧光灯场景过渡到尾帧红灯异变场景。00:00-00:02 车厢主灯剧烈闪烁两次，林默皱眉警觉；00:02-00:03 灯光骤灭后猩红应急灯亮起，阴影吞没车厢；00:03-00:05 林默僵硬转头死死盯住身旁漆黑反光车窗，摄影机缓慢微推。保持人物五官、细框眼镜与深灰西装完全一致。</pre>
-            <button class="copy-btn" onclick="copyPrev(this)">复制视频 Prompt</button>
+          <h3 class="shot-title">近景 · 平视 · 缓推聚焦视线</h3>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="sub-kicker">01 · BOUND ASSETS</div>
+              <div class="chip-wrap"><span class="ref-chip">@CH-01</span> <span class="ref-chip">@SC-01</span> <span class="ref-chip">@SC-01B</span> <span class="ref-chip">@S02_lastframe</span></div>
+            </div>
+            <div class="spec-cell">
+              <div class="sub-kicker">02 · CONTINUITY METHOD</div>
+              <div class="method-text">首尾帧参考（双图约束）｜以@S02_lastframe作首帧、红灯异变望窗静帧作尾帧，精准完成断电光影突变</div>
+            </div>
           </div>
-          <div class="grid-2">
-            <div class="mini-box"><b>5. 人物台词</b><p>无</p></div>
-            <div class="mini-box"><b>6. 音色生成设定</b><p>无（仅保留压抑沉重的咽口水与屏息声）</p></div>
+
+          <div class="block">
+            <div class="sub-kicker">03 · SECOND-BY-SECOND ACTION &amp; SCENE CHANGE</div>
+            <ul class="beats"><li>00:00–00:02：冷绿车厢主灯剧烈明暗频闪两次，林默神色骤紧</li><li>00:02–00:03：主灯彻底熄灭陷入0.3s漆黑，顶部猩红应急灯骤亮，氛围秒切压迫暗红</li><li>00:03–00:05：红光笼罩半张脸，林默察觉身后异样僵硬缓慢转头死盯漆黑反光车窗</li></ul>
           </div>
-          <div class="mini-box">
-            <b>7. 音效与配乐生成</b>
-            <p><b>底噪：</b>00:02 断电后通风空调声骤停，车厢死寂压抑只剩远处铁轨摩擦<br/><b>SFX：</b>00:02.0 重低音断电闷响（Sub-Boom）；00:02.5 红灯嗡鸣；00:04.0 心跳加速<br/><b>BGM：</b>不和谐悬疑小提琴尖锐长音（Violin Riser）从00:03持续拉高蓄力</p>
+
+          <div class="block">
+            <div class="sub-kicker">04 · GENERATION PROMPTS</div>
+            
+          <div class="sub-kicker">KEYFRAME PROMPT</div>
+          <pre class="code-box">引用@CH-01B、@SC-01B，竖屏9:16近景尾帧设定，林默在闪烁猩红应急灯光下僵硬侧头死盯身侧漆黑反光车窗，半张脸沉入阴影，无文字无水印。</pre>
+          <div class="btn-row"><button class="pill-action" onclick="copyPrev(this)">复制静帧 Prompt</button></div>
+            <div class="sub-kicker" style="margin-top:12px;">VIDEO MOTION PROMPT</div>
+            <pre class="code-box">不要背景音乐，不要字幕，开场不要黑屏。严格从首帧冷绿荧光灯场景过渡到尾帧红灯异变场景。00:00-00:02 车厢主灯剧烈闪烁两次，林默皱眉警觉；00:02-00:03 灯光骤灭后猩红应急灯亮起，阴影吞没车厢；00:03-00:05 林默僵硬转头死死盯住身旁漆黑反光车窗，摄影机缓慢微推。保持人物五官、细框眼镜与深灰西装完全一致。</pre>
+            <div class="btn-row"><button class="pill-action primary" onclick="copyPrev(this)">复制视频 Prompt</button></div>
           </div>
-          <div class="meta"><b>✂️ 剪辑备注：</b>保留完整断电节奏，00:02断电声与画面灭灯帧精确对齐</div>
-        </div>
-        <div class="card shot-card" data-method="last-frame">
-          <div class="card-head">
-            <span class="badge accent">S04</span>
-            <span class="tag">12.0s – 16.0s (4.0s)</span>
-            <span class="tag energy">能级 10/10</span>
-            <strong>车窗倒影大特写 · 正面 · 急推定格切黑</strong>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="sub-kicker">05 · DIALOGUE &amp; PERFORMANCE</div>
+              <p class="cell-text">无</p>
+            </div>
+            <div class="spec-cell">
+              <div class="sub-kicker">06 · VOICE TIMBRE SPEC</div>
+              <p class="cell-text">无（仅保留压抑沉重的咽口水与屏息声）</p>
+            </div>
+          </div>
+
+          <div class="spec-cell" style="margin-top:10px;">
+            <div class="sub-kicker">07 · AMBIENCE / SFX / BGM</div>
+            <p class="cell-text"><b>底噪：</b>00:02 断电后通风空调声骤停，车厢死寂压抑只剩远处铁轨摩擦<br/><b>SFX：</b>00:02.0 重低音断电闷响（Sub-Boom）；00:02.5 红灯嗡鸣；00:04.0 心跳加速<br/><b>BGM：</b>不和谐悬疑小提琴尖锐长音（Violin Riser）从00:03持续拉高蓄力</p>
+          </div>
+
+          <div class="edit-foot"><span>EDIT NOTE</span>保留完整断电节奏，00:02断电声与画面灭灯帧精确对齐</div>
+        </article>
+        <article class="panel shot-card" data-method="last-frame">
+          <div class="shot-head">
+            <div class="id-wrap">
+              <span class="code-badge accent">S04</span>
+              <span class="tc-chip">12.0s – 16.0s · 4.0s</span>
+              <span class="tc-chip energy">ENERGY 10/10</span>
+            </div>
             <div class="status-group">
               <label class="chk"><input type="checkbox" data-key="kf_S04" onchange="saveCheck(this)"/> <span>静帧</span></label>
               <label class="chk"><input type="checkbox" data-key="draft_S04" onchange="saveCheck(this)"/> <span>样片</span></label>
               <label class="chk"><input type="checkbox" data-key="hd_S04" onchange="saveCheck(this)"/> <span>高清定稿</span></label>
             </div>
           </div>
-          <div class="row"><b>1. 调用资产：</b><span class="ref-chip">@CH-01B</span> <span class="ref-chip">@SC-01B</span></div>
-          <div class="row"><b>2. 连戏生成方法：</b><span class="method-pill">首帧精修 + 尾帧参考（图生视频 I2V）｜先锁死倒影五官与灰白手五指结构再动起来，防手部畸变</span></div>
-          <div class="row"><b>3. 逐秒动态与场景变换：</b><ul class="beats"><li>00:00–00:01：镜头紧贴镜面车窗，倒影中林默全身僵直、瞳孔骤缩、冷汗滑落</li><li>00:01–00:03：倒影中紧贴左肩后方阴影里，一张苍白诡异微笑的轮廓缓缓凑近，灰白修长的手慢慢下落</li><li>00:03–00:04：灰白手掌轻搭林默左肩，镜头急推半步定格，红灯一暗切纯黑屏</li></ul></div>
-          <div class="row"><b>4. 生成提示词：</b>
-          <div class="sub-label">静帧关键帧 Prompt</div>
-          <pre class="prompt-box">引用@CH-01B、@SC-01B。竖屏9:16大特写，正面拍摄漆黑镜面地铁车窗倒影：清晰映出林默惊恐僵硬的脸与冷汗，紧贴左肩正后方阴影中浮现苍白轮廓与诡异微笑，一只灰白修长的手悬停左肩上方半寸。猩红应急灯闪烁，写实成人向心理惊悚日漫电影风格，无文字无水印。</pre>
-          <button class="copy-btn" onclick="copyPrev(this)">复制静帧 Prompt</button>
-            <div class="sub-label">视频动态 Prompt</div>
-            <pre class="prompt-box">不要背景音乐，不要字幕，开场不要黑屏。引用@CH-01B、@SC-01B。车窗倒影中林默全身僵硬微微颤抖不敢回头；00:01-00:03 身后苍白诡异微笑轮廓缓缓凑近林默耳边，那只灰白修长的手缓缓下落；00:03-00:04 灰白手掌轻搭在林默左肩上，摄影机加速向前推近聚焦倒影，红灯持续闪烁。保持五官与手部结构清晰不变形。</pre>
-            <button class="copy-btn" onclick="copyPrev(this)">复制视频 Prompt</button>
+          <h3 class="shot-title">车窗倒影大特写 · 正面 · 急推定格切黑</h3>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="sub-kicker">01 · BOUND ASSETS</div>
+              <div class="chip-wrap"><span class="ref-chip">@CH-01B</span> <span class="ref-chip">@SC-01B</span></div>
+            </div>
+            <div class="spec-cell">
+              <div class="sub-kicker">02 · CONTINUITY METHOD</div>
+              <div class="method-text">首帧精修 + 尾帧参考（图生视频 I2V）｜先锁死倒影五官与灰白手五指结构再动起来，防手部畸变</div>
+            </div>
           </div>
-          <div class="grid-2">
-            <div class="mini-box"><b>5. 人物台词</b><p>第13人（极近贴耳低语、阴冷愉悦）：“找到你了。”</p></div>
-            <div class="mini-box"><b>6. 音色生成设定</b><p>极度贴近麦克风的干涩气声低语，男女莫辨，轻柔却令人脊背发凉，做左右双耳环绕声像处理</p></div>
+
+          <div class="block">
+            <div class="sub-kicker">03 · SECOND-BY-SECOND ACTION &amp; SCENE CHANGE</div>
+            <ul class="beats"><li>00:00–00:01：镜头紧贴镜面车窗，倒影中林默全身僵直、瞳孔骤缩、冷汗滑落</li><li>00:01–00:03：倒影中紧贴左肩后方阴影里，一张苍白诡异微笑的轮廓缓缓凑近，灰白修长的手慢慢下落</li><li>00:03–00:04：灰白手掌轻搭林默左肩，镜头急推半步定格，红灯一暗切纯黑屏</li></ul>
           </div>
-          <div class="mini-box">
-            <b>7. 音效与配乐生成</b>
-            <p><b>底噪：</b>00:02.5 突然全部静音抽空环境音，制造极致真空窒息感<br/><b>SFX：</b>00:03.0 手掌轻拍西装肩膀衣物摩擦声；00:03.8 切黑屏超重低音砸鼓（Cinematic Slam）<br/><b>BGM：</b>00:00–00:02.5 Riser推至顶点，00:02.5 瞬间音乐骤停（Music Drop），00:03.8 黑屏砸重击</p>
+
+          <div class="block">
+            <div class="sub-kicker">04 · GENERATION PROMPTS</div>
+            
+          <div class="sub-kicker">KEYFRAME PROMPT</div>
+          <pre class="code-box">引用@CH-01B、@SC-01B。竖屏9:16大特写，正面拍摄漆黑镜面地铁车窗倒影：清晰映出林默惊恐僵硬的脸与冷汗，紧贴左肩正后方阴影中浮现苍白轮廓与诡异微笑，一只灰白修长的手悬停左肩上方半寸。猩红应急灯闪烁，写实成人向心理惊悚日漫电影风格，无文字无水印。</pre>
+          <div class="btn-row"><button class="pill-action" onclick="copyPrev(this)">复制静帧 Prompt</button></div>
+            <div class="sub-kicker" style="margin-top:12px;">VIDEO MOTION PROMPT</div>
+            <pre class="code-box">不要背景音乐，不要字幕，开场不要黑屏。引用@CH-01B、@SC-01B。车窗倒影中林默全身僵硬微微颤抖不敢回头；00:01-00:03 身后苍白诡异微笑轮廓缓缓凑近林默耳边，那只灰白修长的手缓缓下落；00:03-00:04 灰白手掌轻搭在林默左肩上，摄影机加速向前推近聚焦倒影，红灯持续闪烁。保持五官与手部结构清晰不变形。</pre>
+            <div class="btn-row"><button class="pill-action primary" onclick="copyPrev(this)">复制视频 Prompt</button></div>
           </div>
-          <div class="meta"><b>✂️ 剪辑备注：</b>最后0.8s微降至0.85x放大窒息感，碰肩后0.6s硬切纯黑屏弹白字《EP01完 · 别回头》</div>
-        </div>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="sub-kicker">05 · DIALOGUE &amp; PERFORMANCE</div>
+              <p class="cell-text">第13人（极近贴耳低语、阴冷愉悦）：“找到你了。”</p>
+            </div>
+            <div class="spec-cell">
+              <div class="sub-kicker">06 · VOICE TIMBRE SPEC</div>
+              <p class="cell-text">极度贴近麦克风的干涩气声低语，男女莫辨，轻柔却令人脊背发凉，做左右双耳环绕声像处理</p>
+            </div>
+          </div>
+
+          <div class="spec-cell" style="margin-top:10px;">
+            <div class="sub-kicker">07 · AMBIENCE / SFX / BGM</div>
+            <p class="cell-text"><b>底噪：</b>00:02.5 突然全部静音抽空环境音，制造极致真空窒息感<br/><b>SFX：</b>00:03.0 手掌轻拍西装肩膀衣物摩擦声；00:03.8 切黑屏超重低音砸鼓（Cinematic Slam）<br/><b>BGM：</b>00:00–00:02.5 Riser推至顶点，00:02.5 瞬间音乐骤停（Music Drop），00:03.8 黑屏砸重击</p>
+          </div>
+
+          <div class="edit-foot"><span>EDIT NOTE</span>最后0.8s微降至0.85x放大窒息感，碰肩后0.6s硬切纯黑屏弹白字《EP01完 · 别回头》</div>
+        </article>
+  </section>
 
   
-        <section>
-          <h2>🚀 爆款封面与发布包装</h2>
-          <div class="card">
-            <div class="sub-label">高点击封面图生图 Prompt</div>
-            <pre class="prompt-box">引用@CH-01B、@SC-01B。竖屏9:16高点击爆款封面图，画面上方预留25%纯黑渐变大字标题区。主体为漆黑反光地铁车窗倒影特写：林默冷汗直流瞳孔骤缩，左肩后方阴影中浮现诡异苍白微笑轮廓，冷绿与猩红强烈撞色，极致电影感悬疑张力，无文字无水印。</pre>
-            <button class="copy-btn" onclick="copyPrev(this)">复制封面 Prompt</button>
-            <div class="row" style="margin-top:12px"><b>备选爆款标题：</b><ul class="beats"><li>【悬念型】凌晨末班地铁显示实载13人，可我数遍车厢明明只有12个活人…</li><li>【反差型】下班坐末班地铁千万别看车窗倒影！第13位乘客正站在你身后</li><li>【系列型】《末班地铁13号乘客》EP01：规则怪谈开局，听到广播别回头！</li></ul></div>
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-code">RELEASE PACKAGING</span>
+            <h2>高点击封面与爆款标题</h2>
+          </div>
+          <div class="panel">
+            <div class="sub-kicker">COVER IMAGE PROMPT</div>
+            <pre class="code-box">引用@CH-01B、@SC-01B。竖屏9:16高点击爆款封面图，画面上方预留25%纯黑渐变大字标题区。主体为漆黑反光地铁车窗倒影特写：林默冷汗直流瞳孔骤缩，左肩后方阴影中浮现诡异苍白微笑轮廓，冷绿与猩红强烈撞色，极致电影感悬疑张力，无文字无水印。</pre>
+            <div class="btn-row"><button class="pill-action" onclick="copyPrev(this)">复制封面 Prompt</button></div>
+            <div class="sub-kicker" style="margin-top:16px;">TITLE CANDIDATES</div>
+            <ul class="beats"><li>【悬念型】凌晨末班地铁显示实载13人，可我数遍车厢明明只有12个活人…</li><li>【反差型】下班坐末班地铁千万别看车窗倒影！第13位乘客正站在你身后</li><li>【系列型】《末班地铁13号乘客》EP01：规则怪谈开局，听到广播别回头！</li></ul>
           </div>
         </section>
 
@@ -340,9 +654,19 @@
   静帧: 引用@CH-01B、@SC-01B。竖屏9:16大特写，正面拍摄漆黑镜面地铁车窗倒影：清晰映出林默惊恐僵硬的脸与冷汗，紧贴左肩正后方阴影中浮现苍白轮廓与诡异微笑，一只灰白修长的手悬停左肩上方半寸。猩红应急灯闪烁，写实成人向心理惊悚日漫电影风格，无文字无水印。
   视频: 不要背景音乐，不要字幕，开场不要黑屏。引用@CH-01B、@SC-01B。车窗倒影中林默全身僵硬微微颤抖不敢回头；00:01-00:03 身后苍白诡异微笑轮廓缓缓凑近林默耳边，那只灰白修长的手缓缓下落；00:03-00:04 灰白手掌轻搭在林默左肩上，摄影机加速向前推近聚焦倒影，红灯持续闪烁。保持五官与手部结构清晰不变形。
   台词: 第13人（极近贴耳低语、阴冷愉悦）：“找到你了。” | 音色: 极度贴近麦克风的干涩气声低语，男女莫辨，轻柔却令人脊背发凉，做左右双耳环绕声像处理</textarea>
-</div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script>
-const STORE_KEY = "vfc_progress__13_";
+const STORE_KEY = "vfc_pro_progress__13_";
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => t.classList.remove("show"), 1600);
+}
 function loadChecks() {
   try {
     const state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
@@ -364,22 +688,18 @@ function updateProgress() {
   const all = document.querySelectorAll('input[type="checkbox"][data-key]');
   const done = Array.from(all).filter(c => c.checked).length;
   const pct = all.length ? Math.round((done / all.length) * 100) : 0;
-  document.getElementById("progressPill").textContent = `生产进度：${done}/${all.length} (${pct}%)`;
+  document.getElementById("progressPill").textContent = `${done}/${all.length} · ${pct}%`;
 }
 function copyPrev(btn) {
-  const pre = btn.previousElementSibling;
-  navigator.clipboard.writeText(pre.textContent).then(() => {
-    const old = btn.textContent;
-    btn.textContent = "已复制 ✓";
-    setTimeout(() => btn.textContent = old, 1400);
-  });
+  const pre = btn.parentElement.previousElementSibling;
+  navigator.clipboard.writeText(pre.textContent).then(() => showToast("已复制到剪贴板"));
 }
 function copyBatch() {
   const txt = document.getElementById("batchSource").value;
-  navigator.clipboard.writeText(txt).then(() => alert("已复制整集全部资产 + 分镜 Prompt 批量包，可直接粘贴到即梦 / LibTV！"));
+  navigator.clipboard.writeText(txt).then(() => showToast("已复制整集投产 Prompt 批量包"));
 }
 function filterShots(bucket, btn) {
-  document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   document.querySelectorAll(".shot-card").forEach(card => {
     card.style.display = (bucket === "all" || card.dataset.method === bucket) ? "block" : "none";

@@ -2,408 +2,1014 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI Film &amp; Drama Creator — AI 影视虚拟剧组（全智能体开源 Skill）</title>
-<meta name="description" content="8 岗协同 AI 影视虚拟剧组开源 Skill：一句话开拍 AI 电影、短剧与漫剧，内置 14 位大师导演色板、LibTV/即梦画布拓扑、7 项规范逐镜提示词与交互式剧组工作台。" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#fbfbfd" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%230071e3'/%3E%3C/svg%3E" />
+<title>AI Film &amp; Drama Creator — 八岗虚拟剧组工业级开源系统</title>
+<meta name="description" content="为 AI 电影、短剧与漫剧打造的苹果工业级虚拟剧组开源 Skill：一句话开拍、5 道精密门控、8 大剧组岗位、14 位电影大师光学色板与全平台智能体适配。" />
 <style>
   :root {
-    --bg: #070a0f;
-    --surface: #101620;
-    --surface-2: #161f2e;
-    --border: #233044;
-    --text: #eef3f9;
-    --muted: #8fa3bc;
-    --gold: #f0b429;
-    --crimson: #e63946;
-    --blue: #58a6ff;
-    --green: #3fb950;
+    --bg-light: #fbfbfd;
+    --bg-pure: #ffffff;
+    --bg-gray: #f5f5f7;
+    --bg-dark: #000000;
+    --bg-dark-elev: #111113;
+    --bg-dark-card: #161618;
+    --ink: #1d1d1f;
+    --ink-secondary: #6e6e73;
+    --ink-tertiary: #86868b;
+    --ink-light: #f5f5f7;
+    --ink-light-muted: #a1a1a6;
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --amber: #d9822b;
+    --hairline: rgba(0, 0, 0, 0.08);
+    --hairline-strong: rgba(0, 0, 0, 0.14);
+    --hairline-dark: rgba(255, 255, 255, 0.1);
+    --hairline-dark-strong: rgba(255, 255, 255, 0.18);
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 28px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg-light);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
   body {
     margin: 0;
-    background: radial-gradient(circle at 18% 8%, rgba(240,180,41,0.09), transparent 36%),
-                radial-gradient(circle at 82% 12%, rgba(230,57,70,0.09), transparent 34%),
-                var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    line-height: 1.6;
+    background: var(--bg-light);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: hidden;
   }
-  a { color: var(--blue); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  /* ── Navigation (Apple 48px frosted glass) ── */
   .nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(7,10,15,0.85); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(251, 251, 253, 0.78);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+    padding-top: env(safe-area-inset-top);
   }
   .nav-inner {
-    max-width: 1180px; margin: 0 auto; padding: 14px 22px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    max-width: 1120px; margin: 0 auto; height: 52px; padding: 0 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
-  .brand { font-weight: 800; font-size: 16px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; color: var(--text); }
-  .brand-tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(240,180,41,0.16); color: var(--gold); border: 1px solid rgba(240,180,41,0.35); }
-  .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14px; }
-  .nav-links a { color: var(--muted); }
-  .nav-links a:hover { color: var(--text); text-decoration: none; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand-mark {
+    width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 6px; background: var(--ink); color: #fff;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 26px; font-size: 13px; color: var(--ink-secondary);
+  }
+  .nav-links a { transition: color .2s ease; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .nav-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 30px; padding: 0 14px; border-radius: 999px;
+    background: var(--accent); color: #fff; font-size: 12px; font-weight: 500;
+    transition: background .2s ease, transform .2s var(--ease);
+  }
+  .nav-pill:hover { background: var(--accent-hover); }
+  .nav-ghost {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 30px; padding: 0 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 500; color: var(--ink);
+    border: 1px solid var(--hairline-strong); transition: background .2s ease;
+  }
+  .nav-ghost:hover { background: rgba(0, 0, 0, 0.04); }
 
-  .hero { padding: 72px 0 48px; text-align: center; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
-    background: rgba(88,166,255,0.12); color: var(--blue); border: 1px solid rgba(88,166,255,0.3);
-    margin-bottom: 18px;
+  /* Mobile Hamburger */
+  .menu-btn {
+    display: none; width: 44px; height: 44px; margin-right: -10px;
+    background: transparent; border: none; cursor: pointer;
+    align-items: center; justify-content: center; flex-direction: column; gap: 6px;
+  }
+  .menu-btn span {
+    display: block; width: 18px; height: 1.5px; background: var(--ink);
+    transition: transform .25s var(--ease), opacity .2s ease;
+  }
+  .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+  .mobile-drawer {
+    position: fixed; inset: 52px 0 0 0; z-index: 95;
+    background: rgba(251, 251, 253, 0.96);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    padding: 28px 28px calc(32px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 6px;
+    opacity: 0; pointer-events: none; transform: translateY(-10px);
+    transition: opacity .28s var(--ease), transform .28s var(--ease);
+  }
+  .mobile-drawer.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .mobile-drawer > a {
+    padding: 14px 0; font-size: 22px; font-weight: 600; letter-spacing: -0.025em;
+    color: var(--ink); border-bottom: 1px solid var(--hairline);
+  }
+  .mobile-drawer .drawer-cta {
+    margin-top: 22px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .mobile-drawer .drawer-cta a {
+    width: 100%; font-size: 15px; padding: 0 20px; border-bottom: none;
+  }
+
+  /* ── Shared Container & Typography ── */
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  .kicker {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-secondary);
+    margin: 0 0 14px;
+  }
+  .dark-band .kicker { color: var(--ink-tertiary); }
+
+  .sec-title {
+    margin: 0 0 14px;
+    font-size: clamp(30px, 4.4vw, 52px); font-weight: 700;
+    letter-spacing: -0.035em; line-height: 1.08;
+  }
+  .sec-sub {
+    margin: 0; max-width: 660px;
+    font-size: clamp(16px, 1.8vw, 19px); font-weight: 400;
+    color: var(--ink-secondary); line-height: 1.55; letter-spacing: -0.01em;
+  }
+  .dark-band .sec-sub { color: var(--ink-light-muted); }
+
+  /* ── Hero Section ── */
+  .hero {
+    background: var(--bg-light);
+    padding: clamp(56px, 8vw, 96px) 0 clamp(44px, 6vw, 72px);
+    text-align: center;
   }
   .hero h1 {
-    margin: 0 auto 16px; max-width: 860px; font-size: clamp(30px, 5vw, 52px); line-height: 1.18;
-    letter-spacing: -0.5px;
+    margin: 0 auto 18px; max-width: 820px;
+    font-size: clamp(40px, 6.4vw, 76px); font-weight: 700;
+    letter-spacing: -0.042em; line-height: 1.05; color: var(--ink);
   }
-  .hero h1 .hl {
-    background: linear-gradient(90deg, #f0b429, #ff7b72, #58a6ff);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+  .hero-sub {
+    margin: 0 auto 30px; max-width: 640px;
+    font-size: clamp(16px, 2vw, 21px); color: var(--ink-secondary);
+    line-height: 1.52; letter-spacing: -0.012em;
   }
-  .hero p { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 16px; }
-  .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; border: 1px solid transparent;
-    transition: transform .15s ease, box-shadow .15s ease;
+  .hero-actions {
+    display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+    margin-bottom: clamp(36px, 5vw, 56px);
   }
-  .btn:hover { transform: translateY(-1px); text-decoration: none; }
-  .btn-primary { background: linear-gradient(135deg, #f0b429, #e67e22); color: #090d12; box-shadow: 0 8px 24px rgba(240,180,41,0.25); }
-  .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-  .btn-secondary:hover { border-color: var(--blue); }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 0 24px; border-radius: 999px;
+    background: var(--accent); color: #fff; font-size: 15px; font-weight: 500;
+    border: none; cursor: pointer;
+    transition: background .2s ease, transform .2s var(--ease);
+  }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 0 24px; border-radius: 999px;
+    background: transparent; color: var(--ink); font-size: 15px; font-weight: 500;
+    border: 1px solid var(--hairline-strong); cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .2s var(--ease);
+  }
+  .btn-outline:hover { background: rgba(0, 0, 0, 0.035); border-color: rgba(0, 0, 0, 0.25); transform: translateY(-1px); }
+  .dark-band .btn-outline { color: var(--ink-light); border-color: var(--hairline-dark-strong); }
+  .dark-band .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
 
-  .install-box {
-    max-width: 780px; margin: 0 auto; text-align: left;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-    box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+  /* Industrial Hardware Showcase Frame */
+  .hardware-stage {
+    max-width: 1020px; margin: 0 auto;
+    border-radius: var(--radius-lg); overflow: hidden;
+    background: #ededee;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.04);
   }
-  .install-tabs { display: flex; gap: 4px; padding: 10px 12px 0; background: #0c1119; border-bottom: 1px solid var(--border); overflow-x: auto; }
-  .tab-btn {
-    background: transparent; color: var(--muted); border: none; border-bottom: 2px solid transparent;
-    padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  .hardware-stage img {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
   }
-  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
-  .install-body { padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .install-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; color: #c9d1d9; white-space: pre-wrap; margin: 0; flex: 1; }
-  .copy-mini {
-    background: #1f2b3d; color: var(--text); border: 1px solid var(--border); border-radius: 8px;
-    padding: 7px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+  .telemetry-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: #f5f5f7; border-top: 1px solid var(--hairline);
+    text-align: left;
   }
-  .copy-mini:hover { border-color: var(--gold); color: var(--gold); }
+  .tele-item {
+    padding: 16px 20px; border-right: 1px solid var(--hairline);
+  }
+  .tele-item:last-child { border-right: none; }
+  .tele-label {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+    color: var(--ink-tertiary); text-transform: uppercase; display: block; margin-bottom: 4px;
+  }
+  .tele-val { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
 
-  .stats {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px;
-    margin: 34px auto 12px;
+  /* ── Precision Install Strip ── */
+  .install-band {
+    background: var(--bg-pure);
+    border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+    padding: clamp(44px, 6vw, 68px) 0;
   }
-  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; text-align: center; }
-  .stat b { display: block; font-size: 26px; color: var(--gold); line-height: 1.2; }
-  .stat span { font-size: 13px; color: var(--muted); }
-
-  section { padding: 54px 0 18px; }
-  .sec-head { margin-bottom: 24px; }
-  .sec-head h2 { margin: 0 0 8px; font-size: 26px; }
-  .sec-head p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  .gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-  .gate-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
-    position: relative;
+  .install-shell {
+    max-width: 860px; margin: 0 auto;
   }
-  .gate-num {
-    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
-    background: rgba(240,180,41,0.14); color: var(--gold); margin-bottom: 10px;
+  .install-header {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap; margin-bottom: 18px;
   }
-  .gate-card h3 { margin: 0 0 8px; font-size: 16px; }
-  .gate-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
-
-  .crew-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-  .crew-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
-  .crew-card h3 { margin: 0 0 6px; font-size: 15px; }
-  .crew-card p { margin: 0; font-size: 13px; color: var(--muted); }
-
-  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-  .pill {
-    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
-    border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer;
+  .install-header h2 {
+    margin: 0; font-size: clamp(20px, 2.5vw, 26px); font-weight: 600; letter-spacing: -0.025em;
   }
-  .pill.active, .pill:hover { background: var(--blue); color: #070a0f; border-color: var(--blue); font-weight: 700; }
+  .segmented {
+    display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
+    background: #ececef; border: 1px solid rgba(0,0,0,0.05);
+    max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .segmented::-webkit-scrollbar { display: none; }
+  .seg-btn {
+    border: none; background: transparent; color: var(--ink-secondary);
+    padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; min-height: 36px;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .seg-btn.active {
+    background: #ffffff; color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+  }
+  .cmd-panel {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 16px 20px; border-radius: var(--radius-md);
+    background: var(--bg-gray); border: 1px solid var(--hairline);
+  }
+  .cmd-text {
+    margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--ink);
+    white-space: pre-wrap; word-break: break-word; flex: 1; line-height: 1.6;
+  }
+  .copy-btn {
+    flex-shrink: 0; min-height: 40px; padding: 0 18px; border-radius: 999px;
+    background: var(--ink); color: #fff; border: none;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: opacity .2s ease, transform .15s ease;
+  }
+  .copy-btn:hover { opacity: 0.86; }
+  .copy-btn:active { transform: scale(0.97); }
 
-  .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  /* ── Dark Obsidian Pro Band (5 Gates + 8 Crew Roles) ── */
+  .dark-band {
+    background: var(--bg-dark); color: var(--ink-light);
+    padding: clamp(72px, 9vw, 118px) 0;
+  }
+  .gate-tabs {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    margin: 36px 0 16px;
+  }
+  .gate-tab {
+    text-align: left; padding: 16px 16px; border-radius: 14px;
+    background: var(--bg-dark-elev); border: 1px solid var(--hairline-dark);
+    color: var(--ink-light-muted); cursor: pointer;
+    transition: background .22s var(--ease), border-color .22s ease, color .22s ease;
+  }
+  .gate-tab:hover { background: #1a1a1d; color: var(--ink-light); }
+  .gate-tab.active {
+    background: #1d1d21; border-color: rgba(255, 255, 255, 0.34); color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  .gate-code {
+    display: block; font-family: var(--font-mono); font-size: 10.5px;
+    letter-spacing: 0.12em; color: var(--ink-tertiary); margin-bottom: 6px;
+  }
+  .gate-tab.active .gate-code { color: var(--amber); }
+  .gate-tab strong { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; }
+
+  .gate-detail {
+    border-radius: var(--radius-md); padding: clamp(22px, 3vw, 34px);
+    background: var(--bg-dark-elev); border: 1px solid var(--hairline-dark);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: start;
+  }
+  .gate-detail h3 {
+    margin: 0 0 10px; font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; letter-spacing: -0.025em;
+  }
+  .gate-detail p { margin: 0 0 16px; color: var(--ink-light-muted); font-size: 15px; line-height: 1.65; }
+  .gate-meta-box {
+    border-radius: 12px; padding: 18px 20px; background: #0a0a0c; border: 1px solid var(--hairline-dark);
+  }
+  .gate-meta-row {
+    padding: 10px 0; border-bottom: 1px solid var(--hairline-dark); font-size: 13.5px;
+  }
+  .gate-meta-row:first-child { padding-top: 0; }
+  .gate-meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .gate-meta-row span {
+    display: block; font-family: var(--font-mono); font-size: 10.5px;
+    color: var(--ink-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px;
+  }
+
+  /* 8 Crew Specs Grid */
+  .crew-section { margin-top: clamp(64px, 8vw, 96px); }
+  .crew-grid {
+    margin-top: 30px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--hairline-dark); border-left: 1px solid var(--hairline-dark);
+    border-radius: var(--radius-md); overflow: hidden;
+  }
+  .crew-cell {
+    padding: 22px 20px; background: #09090b;
+    border-right: 1px solid var(--hairline-dark); border-bottom: 1px solid var(--hairline-dark);
+    transition: background .2s ease;
+  }
+  .crew-cell:hover { background: #131316; }
+  .crew-idx {
+    font-family: var(--font-mono); font-size: 11px; color: var(--ink-tertiary);
+    letter-spacing: 0.1em; margin-bottom: 10px; display: block;
+  }
+  .crew-cell h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: #fff; letter-spacing: -0.015em; }
+  .crew-role-en {
+    font-family: var(--font-mono); font-size: 11px; color: var(--ink-tertiary);
+    display: block; margin-bottom: 10px;
+  }
+  .crew-cell p { margin: 0; font-size: 13px; color: var(--ink-light-muted); line-height: 1.55; }
+
+  /* ── Light Ceramic Band (14 Directors Color & Optics) ── */
+  .light-band {
+    background: var(--bg-pure);
+    padding: clamp(72px, 9vw, 118px) 0;
+  }
+  .sec-toolbar {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+    flex-wrap: wrap; margin-bottom: 32px;
+  }
+  .dir-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
   .dir-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
-    display: flex; flex-direction: column; gap: 8px;
+    background: var(--bg-gray); border-radius: var(--radius-md);
+    border: 1px solid rgba(0, 0, 0, 0.055); overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
   }
-  .dir-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .dir-top strong { font-size: 16px; }
-  .dir-tag { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: #1a2433; color: var(--muted); border: 1px solid var(--border); }
-  .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
-  .sw { font-size: 11px; padding: 2px 8px; border-radius: 999px; color: #fff; text-shadow: 0 1px 2px #000; border: 1px solid rgba(255,255,255,0.22); }
-  .dir-desc { font-size: 13px; color: var(--muted); margin: 0; }
-  .prompt-mini {
-    background: #090d12; border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px;
-    font-size: 12px; color: #c9d1d9; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0;
+  .dir-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.16);
+  }
+  .lut-bar {
+    height: 12px; display: flex; width: 100%;
+  }
+  .lut-bar span:nth-child(1) { flex: 6; }
+  .lut-bar span:nth-child(2) { flex: 3; }
+  .lut-bar span:nth-child(3) { flex: 1; }
+  .dir-body {
+    padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1;
+  }
+  .dir-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  }
+  .dir-head h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .dir-genre { font-size: 12px; color: var(--ink-secondary); white-space: nowrap; }
+  .hex-row {
+    display: flex; gap: 8px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; color: var(--ink-secondary);
+  }
+  .hex-dot {
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .hex-dot i {
+    width: 9px; height: 9px; border-radius: 50%; display: inline-block;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+  }
+  .dir-notes { margin: 0; font-size: 13.5px; color: var(--ink-secondary); line-height: 1.55; }
+  .dir-prompt {
+    margin: 4px 0 0; padding: 12px; border-radius: 10px;
+    background: #ffffff; border: 1px solid var(--hairline);
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--ink);
+    line-height: 1.55; flex: 1;
+  }
+  .dir-foot { display: flex; justify-content: flex-end; padding-top: 4px; }
+  .copy-subtle {
+    min-height: 36px; padding: 0 14px; border-radius: 999px;
+    background: #ffffff; color: var(--ink); border: 1px solid var(--hairline-strong);
+    font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .copy-subtle:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ── Cool Aluminum Band (10 Viral Recipes + 7-Field Shot Spec) ── */
+  .gray-band {
+    background: var(--bg-gray);
+    border-top: 1px solid var(--hairline);
+    padding: clamp(72px, 9vw, 118px) 0;
+  }
+  .recipe-workbench {
+    margin-top: 32px;
+    display: grid; grid-template-columns: 320px 1fr; gap: 18px; align-items: start;
+  }
+  .recipe-list {
+    display: flex; flex-direction: column; gap: 4px;
+    background: #ffffff; border-radius: var(--radius-md); padding: 8px;
+    border: 1px solid var(--hairline);
+  }
+  .recipe-btn {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 11px 12px; border-radius: 10px; border: none; background: transparent;
+    color: var(--ink-secondary); text-align: left; font-size: 13.5px; font-weight: 500;
+    cursor: pointer; transition: background .15s ease, color .15s ease;
+  }
+  .recipe-btn:hover { background: var(--bg-gray); color: var(--ink); }
+  .recipe-btn.active { background: var(--ink); color: #ffffff; }
+  .recipe-btn code {
+    font-family: var(--font-mono); font-size: 11px; opacity: 0.7;
+  }
+  .recipe-detail {
+    background: #ffffff; border-radius: var(--radius-md);
+    border: 1px solid var(--hairline); padding: clamp(22px, 3vw, 34px);
+    position: sticky; top: 72px;
+  }
+  .recipe-detail h3 {
+    margin: 0 0 8px; font-size: clamp(22px, 2.5vw, 28px); font-weight: 600; letter-spacing: -0.025em;
+  }
+  .recipe-specs {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    margin: 22px 0; padding: 18px 0;
+    border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+  }
+  .rspec span {
+    display: block; font-family: var(--font-mono); font-size: 10.5px;
+    color: var(--ink-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;
+  }
+  .rspec strong { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .starter-box {
+    background: var(--bg-gray); border: 1px solid var(--hairline); border-radius: 12px;
+    padding: 16px 18px; font-size: 14.5px; color: var(--ink); line-height: 1.6;
+    margin-bottom: 16px;
   }
 
-  .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
-  .recipe-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  /* 7-Field Engineering Spec */
+  .spec-block { margin-top: clamp(64px, 8vw, 96px); }
+  .spec-table {
+    margin-top: 26px; background: #ffffff; border-radius: var(--radius-md);
+    border: 1px solid var(--hairline); overflow: hidden;
   }
-  .recipe-head { display: flex; align-items: center; gap: 8px; }
-  .rid { background: rgba(230,57,70,0.18); color: #ff8a93; border: 1px solid rgba(230,57,70,0.4); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
-  .recipe-card p { margin: 0; font-size: 13px; color: var(--muted); }
+  .spec-row {
+    display: grid; grid-template-columns: 72px 210px 1fr; gap: 16px; align-items: baseline;
+    padding: 16px 22px; border-bottom: 1px solid var(--hairline);
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-num { font-family: var(--font-mono); font-size: 12px; color: var(--ink-tertiary); }
+  .spec-name { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .spec-desc { font-size: 14px; color: var(--ink-secondary); }
 
-  .demo-banner {
-    margin-top: 16px;
-    background: linear-gradient(135deg, rgba(240,180,41,0.12), rgba(88,166,255,0.1));
-    border: 1px solid rgba(240,180,41,0.35); border-radius: 16px; padding: 28px 26px;
-    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  /* ── Finale Dark Showcase ── */
+  .finale-card {
+    border-radius: var(--radius-lg); padding: clamp(32px, 5vw, 56px);
+    background: linear-gradient(180deg, #161618 0%, #0d0d0f 100%);
+    border: 1px solid var(--hairline-dark);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center;
   }
-  .demo-banner h3 { margin: 0 0 6px; font-size: 20px; }
-  .demo-banner p { margin: 0; color: var(--muted); font-size: 14px; max-width: 680px; }
+  .finale-card h2 {
+    margin: 0 0 12px; font-size: clamp(26px, 3.6vw, 40px); font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1.12;
+  }
+  .finale-card p { margin: 0 0 24px; color: var(--ink-light-muted); font-size: 15.5px; }
+  .finale-metrics {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  }
+  .f-metric {
+    padding: 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--hairline-dark);
+  }
+  .f-metric b { display: block; font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+  .f-metric span { font-size: 12px; color: var(--ink-tertiary); }
+
+  .eco-strip {
+    margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--hairline-dark);
+    display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center;
+    font-family: var(--font-mono); font-size: 12px; color: var(--ink-tertiary);
+  }
 
   footer {
-    margin-top: 64px; padding: 28px 0 44px; border-top: 1px solid var(--border);
-    color: var(--muted); font-size: 13px; text-align: center;
+    background: var(--bg-gray); border-top: 1px solid var(--hairline);
+    padding: 28px 0 calc(32px + env(safe-area-inset-bottom));
+    color: var(--ink-secondary); font-size: 12.5px;
+  }
+  .footer-inner {
+    max-width: 1120px; margin: 0 auto; padding: 0 22px;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  footer a { color: var(--ink); }
+  footer a:hover { text-decoration: underline; }
+
+  /* Subtle Reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px); z-index: 200;
+    background: rgba(29, 29, 31, 0.92); color: #fff;
+    backdrop-filter: blur(12px);
+    padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 500;
+    opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s var(--ease);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── Responsive Breakpoints (Tablet & Mobile Perfected) ── */
+  @media (max-width: 980px) {
+    .dir-grid { grid-template-columns: repeat(2, 1fr); }
+    .crew-grid { grid-template-columns: repeat(2, 1fr); }
+    .gate-detail { grid-template-columns: 1fr; }
+    .recipe-workbench { grid-template-columns: 1fr; }
+    .recipe-list {
+      flex-direction: row; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory; scrollbar-width: none; gap: 6px;
+    }
+    .recipe-list::-webkit-scrollbar { display: none; }
+    .recipe-btn { flex: 0 0 auto; width: auto; white-space: nowrap; scroll-snap-align: start; min-height: 44px; }
+    .recipe-detail { position: static; }
+    .finale-card { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 820px) {
+    .nav-links, .nav-actions { display: none; }
+    .menu-btn { display: inline-flex; }
+    .telemetry-bar { grid-template-columns: repeat(2, 1fr); }
+    .tele-item:nth-child(2) { border-right: none; }
+    .tele-item:nth-child(1), .tele-item:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+    .gate-tabs {
+      display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px;
+    }
+    .gate-tabs::-webkit-scrollbar { display: none; }
+    .gate-tab { flex: 0 0 184px; scroll-snap-align: start; }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 18px; }
+    .nav-inner { padding: 0 18px; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .btn-primary, .btn-outline { width: 100%; }
+    .hardware-stage { border-radius: 20px; }
+    .cmd-panel { flex-direction: column; align-items: stretch; padding: 14px; }
+    .copy-btn { width: 100%; min-height: 44px; }
+    .dir-grid { grid-template-columns: 1fr; }
+    .crew-grid { grid-template-columns: 1fr; }
+    .recipe-specs { grid-template-columns: 1fr; }
+    .spec-row { grid-template-columns: 44px 1fr; gap: 4px 10px; padding: 14px 16px; }
+    .spec-desc { grid-column: 2; }
+    .finale-card { padding: 26px 20px; border-radius: 22px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
 <body>
-<nav class="nav">
+
+<nav class="nav" aria-label="主导航">
   <div class="nav-inner">
-    <a class="brand" href="#">🎬 AI Film &amp; Drama Creator <span class="brand-tag">v1.3.0 · MIT</span></a>
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="8" cy="8" r="1.8" fill="currentColor"/>
+        </svg>
+      </span>
+      <span>AI Film Creator</span>
+    </a>
     <div class="nav-links">
-      <a href="#workflow">5 关流程</a>
-      <a href="#crew">8 大剧组岗位</a>
-      <a href="#directors">14 位大师色板</a>
-      <a href="#recipes">10 大爆款配方</a>
-      <a href="./demo.html" style="color:var(--gold);font-weight:700;">在线体验工作台 ↗</a>
-      <a href="https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill" target="_blank" rel="noopener">GitHub</a>
+      <a href="#install">安装</a>
+      <a href="#gates">五道门控</a>
+      <a href="#crew">八大岗位</a>
+      <a href="#directors">导演光学</a>
+      <a href="#recipes">爆款配方</a>
     </div>
+    <div class="nav-actions">
+      <a class="nav-ghost" href="https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-pill" href="./demo.html">工作台 Demo</a>
+    </div>
+    <button id="menuBtn" class="menu-btn" aria-label="打开菜单" aria-expanded="false" onclick="toggleDrawer()">
+      <span></span><span></span>
+    </button>
   </div>
 </nav>
 
-<main class="wrap">
-  <header class="hero">
-    <div class="eyebrow">✨ Agent Skills 开放标准 · 适配 70+ 智能体 &amp; 国内无代码平台</div>
-    <h1>一句话拉起一套 <span class="hl">8 岗 AI 影视虚拟剧组</span></h1>
-    <p>面向 <b>AI 电影、AI 真人短剧、AI 漫剧/动态漫</b> 的端到端开源 Skill。用户只需说一句话，后续只回“继续”或提修改意见——自动完成立项提案、故事拔高、人物/场景三视图、逐秒 7 项规范分镜提示词、LibTV/即梦画布拓扑与剪映成片施工图。</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="./demo.html">🎬 打开交互式电影级分镜工作台 Demo</a>
-      <a class="btn btn-secondary" href="https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill" target="_blank" rel="noopener">⭐ 访问 GitHub 开源仓库</a>
-    </div>
+<div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+  <a href="#install" onclick="closeDrawer()">快速安装</a>
+  <a href="#gates" onclick="closeDrawer()">五道门控流程</a>
+  <a href="#crew" onclick="closeDrawer()">八大剧组岗位</a>
+  <a href="#directors" onclick="closeDrawer()">十四位导演光学色板</a>
+  <a href="#recipes" onclick="closeDrawer()">十大爆款配方</a>
+  <div class="drawer-cta">
+    <a class="btn-primary" href="./demo.html">打开交互式分镜工作台 Demo</a>
+    <a class="btn-outline" href="https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill" target="_blank" rel="noopener">访问 GitHub 开源仓库</a>
+  </div>
+</div>
 
-    <div class="install-box">
-      <div class="install-tabs">
-        <button class="tab-btn active" onclick="setTab('npx', this)">npx skills（70+ 智能体）</button>
-        <button class="tab-btn" onclick="setTab('claude', this)">Claude Code 插件</button>
-        <button class="tab-btn" onclick="setTab('sh', this)">macOS / Linux 脚本</button>
-        <button class="tab-btn" onclick="setTab('ps1', this)">Windows PowerShell</button>
-        <button class="tab-btn" onclick="setTab('chat', this)">Coze / Dify / GPTs / 豆包</button>
+<main id="top">
+  <!-- Band 1: Apple Pure Studio Hero -->
+  <section class="hero">
+    <div class="container">
+      <p class="kicker">VIRTUAL FILM CREW · VERSION 1.3 · MIT OPEN SOURCE</p>
+      <h1>一句话，开机。<br/>八岗虚拟剧组。</h1>
+      <p class="hero-sub">为 AI 电影、真人短剧与漫剧而造的工业级开源 Skill。你只需说出灵感或提出修改意见，立项提案、三视图资产、逐秒七项规范分镜与剪映成片施工图自动落位。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="./demo.html">体验交互式分镜工作台</a>
+        <a class="btn-outline" href="#install">一行命令安装</a>
+        <a class="btn-outline" href="https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill" target="_blank" rel="noopener">GitHub 源码 ›</a>
       </div>
-      <div class="install-body">
-        <pre id="installCode" class="install-code">npx skills add chiquitalpmihor1196-blip/ai-film-drama-creator-skill -g</pre>
-        <button class="copy-mini" onclick="copyInstall(this)">复制命令</button>
-      </div>
-    </div>
 
-    <div class="stats">
-      <div class="stat"><b>8 大岗位</b><span>制片/导演/编剧/美术/分镜/摄影/声音/剪辑</span></div>
-      <div class="stat"><b>14 位导演</b><span>去人名化拍摄风格、光学与色板锚点</span></div>
-      <div class="stat"><b>7 项规范</b><span>资产/连戏法/逐秒动作/Prompt/台词/音色/音效</span></div>
-      <div class="stat"><b>70+ 平台</b><span>Antigravity/Claude/Cursor/Codex/Coze 全适配</span></div>
+      <figure class="hardware-stage reveal">
+        <img src="./assets/hero-cinema-rig.jpg" alt="精密钛金属电影导演监视器与光学取景器硬件概念" width="1344" height="756" loading="eager" />
+        <figcaption class="telemetry-bar">
+          <div class="tele-item"><span class="tele-label">ARCHITECTURE</span><span class="tele-val">8 岗虚拟剧组 SOP</span></div>
+          <div class="tele-item"><span class="tele-label">OPTICS &amp; COLOR</span><span class="tele-val">14 位大师去人名色板</span></div>
+          <div class="tele-item"><span class="tele-label">SHOT CONTRACT</span><span class="tele-val">逐秒 7 项连戏规范</span></div>
+          <div class="tele-item"><span class="tele-label">COMPATIBILITY</span><span class="tele-val">70+ 智能体与无代码平台</span></div>
+        </figcaption>
+      </figure>
     </div>
-  </header>
+  </section>
 
-  <section id="workflow">
-    <div class="sec-head">
-      <h2>🚦 严格 5 关零阻力制片流（一句话开拍 · 只提修改意见）</h2>
-      <p>内置默认提案制、5 维品质拔高门控、修改意见级联联动与防偷懒分批交付，杜绝盲抽烧积分。</p>
-    </div>
-    <div class="gates">
-      <div class="gate-card">
-        <span class="gate-num">GATE 1 · 零填空</span>
-        <h3>默认提案 + 双导演试味</h3>
-        <p>一句话自动配齐受众画像、漫剧/电影/短剧形态、导演色板与用途画幅，核心 1 镜支持 A/B 盲选，回“继续”即推进。</p>
-      </div>
-      <div class="gate-card">
-        <span class="gate-num">GATE 2 · 必确认</span>
-        <h3>5 维拔高 + 情绪心电图</h3>
-        <p>强制植入前 3 秒钩子、视觉道具母题、预期违背反转、静音冷观众测试与 1–10 能量曲线，等出品人拍板才继续。</p>
-      </div>
-      <div class="gate-card">
-        <span class="gate-num">GATE 3 · 锁资产</span>
-        <h3>角色/场景三视图 + 审片</h3>
-        <p>拆出带唯一编号的人物三视图、表情战损卡、场景三视图与 3×3 九宫格提示词；用户回传图片自动 5 维验收修图。</p>
-      </div>
-      <div class="gate-card">
-        <span class="gate-num">GATE 4 · 7 项硬规范</span>
-        <h3>逐秒分镜与连戏提示词</h3>
-        <p>每镜写满：调用资产、连戏法（首帧/尾帧/首尾帧/多图/I2V）、逐秒动作场景变幻、防 BGM 字幕 Prompt、台词、音色与 SFX/BGM。</p>
-      </div>
-      <div class="gate-card">
-        <span class="gate-num">GATE 5 · 一键交付</span>
-        <h3>时间线施工图 + 发布包装</h3>
-        <p>输出精确到秒的剪映/PR 四层音轨与调色表、UTF-8 `.srt` 字幕、交互式 HTML 工作台、高点击封面 Prompt 与爆款标题。</p>
+  <!-- Band 2: Precision Install Strip -->
+  <section id="install" class="install-band">
+    <div class="container">
+      <div class="install-shell reveal">
+        <div class="install-header">
+          <div>
+            <p class="kicker" style="margin-bottom:6px;">UNIVERSAL DEPLOYMENT</p>
+            <h2>一次接入，全智能体通用。</h2>
+          </div>
+          <div class="segmented" role="tablist" aria-label="安装方式">
+            <button class="seg-btn active" role="tab" onclick="setInstall('npx', this)">npx skills</button>
+            <button class="seg-btn" role="tab" onclick="setInstall('claude', this)">Claude Code</button>
+            <button class="seg-btn" role="tab" onclick="setInstall('sh', this)">macOS / Linux</button>
+            <button class="seg-btn" role="tab" onclick="setInstall('ps1', this)">Windows</button>
+            <button class="seg-btn" role="tab" onclick="setInstall('chat', this)">Coze / GPTs</button>
+          </div>
+        </div>
+        <div class="cmd-panel">
+          <pre id="cmdText" class="cmd-text">npx skills add chiquitalpmihor1196-blip/ai-film-drama-creator-skill -g</pre>
+          <button class="copy-btn" onclick="copyById('cmdText', '已复制安装命令')">复制</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="crew">
-    <div class="sec-head">
-      <h2>🎭 虚拟剧组 8 大职责岗位（支持全链串联或单岗点名召唤）</h2>
-      <p>随时点名“请美术指导出三视图”或“请剪辑师按大卫·芬奇节奏审片”，翻车按异常打回矩阵精准归责。</p>
-    </div>
-    <div class="crew-grid">
-      <div class="crew-card"><h3>🎬 制片人 Producer</h3><p>立项定位、画幅预算红线（每元有效成片秒数）、单集样片控本与合规审查。</p></div>
-      <div class="crew-card"><h3>🎥 总导演 Director</h3><p>情绪心电图掌舵、挑选大师导演流派与色板、双导演 A/B 试味与返修终裁。</p></div>
-      <div class="crew-card"><h3>✍️ 编剧 Screenwriter</h3><p>爽点与三幕结构、剧本医生去 AI 黑话、拆本台账与多集连载记忆表。</p></div>
-      <div class="crew-card"><h3>🎨 美术指导 Art Director</h3><p>《视觉圣经》、全局风格锚点、角色三视图+表情战损卡、场景三视图与 5 维看图审片。</p></div>
-      <div class="crew-card"><h3>📐 分镜师 Storyboard Artist</h3><p>景别跳档、180° 轴线与视线匹配、3D 导演台走位预演、3×3 九宫格构图。</p></div>
-      <div class="crew-card"><h3>🎛️ 摄影与生成指导 AI Gen Lead</h3><p>LibTV/即梦无限画布拓扑、抽帧回流修图、480P 样片→高清渲染、审核词安全转译与片段重拍。</p></div>
-      <div class="crew-card"><h3>🔊 声音指导 Sound Designer</h3><p>角色固定音色卡、四层影视声景（对白/底噪/SFX/BGM）、对口型三七策略与出海翻配。</p></div>
-      <div class="crew-card"><h3>✂️ 剪辑与调色师 Editor &amp; Colorist</h3><p>掐头去尾、1.15x 微加速、J/L-Cut 声画错位、统一 LUT+胶片颗粒、安全区字幕与终审 QA。</p></div>
-    </div>
-  </section>
-
-  <section id="directors">
-    <div class="sec-head">
-      <h2>🎨 14 位国内外大师导演风格与色板库（已去人名化 · 点击即复制）</h2>
-      <p>把导演美学拆解为跨平台通用的物理光学、构图与色彩比例词，即梦、LibTV、可灵、Midjourney、Veo、Runway 通用。</p>
-    </div>
-    <div class="filter-bar">
-      <button class="pill active" onclick="filterDir('all', this)">全部 (14)</button>
-      <button class="pill" onclick="filterDir('cn', this)">华语电影大师 (5)</button>
-      <button class="pill" onclick="filterDir('intl', this)">国际电影大师 (5)</button>
-      <button class="pill" onclick="filterDir('anime', this)">动画与漫剧大师 (4)</button>
-    </div>
-    <div id="dirGrid" class="dir-grid"></div>
-  </section>
-
-  <section id="recipes">
-    <div class="sec-head">
-      <h2>🔥 2026 十大爆款题材“一键开拍”配方卡（R01–R10）</h2>
-      <p>没灵感？复制任意一句启动词发给你的智能体，直接触发对应爆款基因开拍！</p>
-    </div>
-    <div id="recipeGrid" class="recipe-grid"></div>
-  </section>
-
-  <section>
-    <div class="demo-banner">
-      <div>
-        <h3>📦 零配置在线体验：《末班地铁的 13 号乘客》电影级工作台</h3>
-        <p>由仓库内置的零依赖脚本 <code>export_deliverables.py</code> 自动生成——包含 SVG 情绪心电图、5 项三视图资产卡、3×3 九宫格提示词、4 镜完整 7 项分镜卡、进度勾选持久化与一键复制整集批量包。</p>
+  <!-- Band 3: Obsidian Pro Contrast Band (5 Gates + 8 Crew Roles) -->
+  <section id="gates" class="dark-band">
+    <div class="container">
+      <div class="reveal">
+        <p class="kicker">FIVE PRECISION GATES</p>
+        <h2 class="sec-title">五道精密门控。<br/>零盲抽，零返工。</h2>
+        <p class="sec-sub">拒绝跳过设定直接盲写视频提示词。每一关都锁定唯一真相源；任意阶段提出一句修改意见，自动级联同步受影响的资产、首尾帧衔接与剪辑轨道。</p>
       </div>
-      <a class="btn btn-primary" href="./demo.html">立即打开交互工作台 →</a>
+
+      <div class="gate-tabs" role="tablist" aria-label="五道制片门控">
+        <button class="gate-tab active" onclick="selectGate(0, this)"><span class="gate-code">GATE 01</span><strong>默认提案与试味</strong></button>
+        <button class="gate-tab" onclick="selectGate(1, this)"><span class="gate-code">GATE 02</span><strong>故事拔高与心电图</strong></button>
+        <button class="gate-tab" onclick="selectGate(2, this)"><span class="gate-code">GATE 03</span><strong>三视图锁库与审片</strong></button>
+        <button class="gate-tab" onclick="selectGate(3, this)"><span class="gate-code">GATE 04</span><strong>逐秒七项规范分镜</strong></button>
+        <button class="gate-tab" onclick="selectGate(4, this)"><span class="gate-code">GATE 05</span><strong>时间线施工与发布</strong></button>
+      </div>
+
+      <div id="gateDetail" class="gate-detail reveal"></div>
+
+      <!-- 8 Crew Roles -->
+      <div id="crew" class="crew-section reveal">
+        <p class="kicker">VIRTUAL FILM CREW · 08 DEPARTMENTS</p>
+        <h2 class="sec-title">八大剧组岗位。<br/>可串联开拍，也可单岗点名。</h2>
+        <p class="sec-sub">把散乱的提示词对话升级为权责分明的影视工业组织。翻车时不盲目重抽，按异常打回矩阵精准归责到上游岗位。</p>
+
+        <div class="crew-grid">
+          <div class="crew-cell"><span class="crew-idx">DEPT 01</span><h3>制片人</h3><span class="crew-role-en">PRODUCER</span><p>立项定位、画幅预算红线（每元有效成片秒数）、单集样片控本与合规审查。</p></div>
+          <div class="crew-cell"><span class="crew-idx">DEPT 02</span><h3>总导演</h3><span class="crew-role-en">DIRECTOR</span><p>情绪心电图掌舵、大师流派与色板定调、核心镜 A/B 双风格试味与返修终裁。</p></div>
+          <div class="crew-cell"><span class="crew-idx">DEPT 03</span><h3>编剧</h3><span class="crew-role-en">SCREENWRITER</span><p>黄金前 3 秒钩子、剧本医生清除 AI 黑话、全剧拆本台账与跨集连载记忆表。</p></div>
+          <div class="crew-cell"><span class="crew-idx">DEPT 04</span><h3>美术指导</h3><span class="crew-role-en">ART DIRECTOR</span><p>《视觉圣经》、角色三视图与情绪战损卡、场景三视图子态与 5 维看图验收。</p></div>
+          <div class="crew-cell"><span class="crew-idx">DEPT 05</span><h3>分镜师</h3><span class="crew-role-en">STORYBOARD ARTIST</span><p>景别跳档、180° 轴线与视线匹配、3D 导演台走位预演与 3×3 九宫格构图。</p></div>
+          <div class="crew-cell"><span class="crew-idx">DEPT 06</span><h3>摄影与生成指导</h3><span class="crew-role-en">AI GENERATION LEAD</span><p>LibTV / 即梦无限画布拓扑、抽帧回流修图、480P 样片先行、审核安全转译与片段重拍。</p></div>
+          <div class="crew-cell"><span class="crew-idx">DEPT 07</span><h3>声音指导</h3><span class="crew-role-en">SOUND DESIGNER</span><p>角色固定音色卡、四层影视声景（对白/底噪/SFX/BGM）、对口型三七策略与多语出海。</p></div>
+          <div class="crew-cell"><span class="crew-idx">DEPT 08</span><h3>剪辑与调色师</h3><span class="crew-role-en">EDITOR &amp; COLORIST</span><p>掐头去尾、1.15x 微加速、J/L-Cut 声画错位、统一 LUT 颗粒、安全区字幕与终审 QA。</p></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer>
-    <p>MIT License · 基于 <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills Open Standard</a> 构建 · 开源地址：<a href="https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill" target="_blank" rel="noopener">chiquitalpmihor1196-blip/ai-film-drama-creator-skill</a></p>
-  </footer>
+  <!-- Band 4: Ceramic White — 14 Iconic Directors' Color & Optics -->
+  <section id="directors" class="light-band">
+    <div class="container">
+      <div class="sec-toolbar reveal">
+        <div>
+          <p class="kicker">OPTICS &amp; COLOR CALIBRATION · 14 ARCHETYPES</p>
+          <h2 class="sec-title">十四位大师。<br/>拆解为光学与色彩公式。</h2>
+          <p class="sec-sub">全套去人名化物理锚点，按 60% / 30% / 10% 色彩比例标定，在即梦、LibTV、可灵、Midjourney 与 Veo 上跨平台稳定复现。</p>
+        </div>
+        <div class="segmented" role="tablist" aria-label="导演分类筛选">
+          <button class="seg-btn active" onclick="renderDirectors('all', this)">全部 · 14</button>
+          <button class="seg-btn" onclick="renderDirectors('cn', this)">华语电影 · 5</button>
+          <button class="seg-btn" onclick="renderDirectors('intl', this)">国际大师 · 5</button>
+          <button class="seg-btn" onclick="renderDirectors('anime', this)">动画漫剧 · 4</button>
+        </div>
+      </div>
+
+      <div id="dirGrid" class="dir-grid"></div>
+    </div>
+  </section>
+
+  <!-- Band 5: Cool Aluminum — 10 Viral Genre Recipes + 7-Field Spec -->
+  <section id="recipes" class="gray-band">
+    <div class="container">
+      <div class="reveal">
+        <p class="kicker">VIRAL GENRE RECIPES · R01 TO R10</p>
+        <h2 class="sec-title">没灵感？选一张配方卡，<br/>一句话直接开拍。</h2>
+        <p class="sec-sub">凝练 2026 年播放破亿赛道的成熟基因，预置受众画像、导演混搭、核心视觉母题与反转结构。</p>
+      </div>
+
+      <div class="recipe-workbench reveal">
+        <div id="recipeList" class="recipe-list" role="tablist" aria-label="十大爆款配方"></div>
+        <div id="recipeDetail" class="recipe-detail"></div>
+      </div>
+
+      <!-- 7-Field Shot Contract -->
+      <div class="spec-block reveal">
+        <p class="kicker">MANDATORY SHOT SPECIFICATION · 07 FIELDS</p>
+        <h2 class="sec-title">每一镜，七项硬性标准。</h2>
+        <p class="sec-sub">告别模糊笼统的几行描述，确保任何模型都能严格按时间码与资产连戏执行。</p>
+
+        <div class="spec-table">
+          <div class="spec-row"><span class="spec-num">01</span><span class="spec-name">调用资产清单</span><span class="spec-desc">显式绑定本镜引用的全部角色三视图、场景三视图、核心道具或上一镜尾帧编号（如 <code>@CH-01</code>、<code>@SC-01</code>、<code>@S02_lastframe</code>）。</span></div>
+          <div class="spec-row"><span class="spec-num">02</span><span class="spec-name">连戏生成方法</span><span class="spec-desc">精准指定图生视频（I2V）、首帧参考、尾帧参考、首尾帧双图约束、多图全能参考或文生视频（T2V），杜绝相邻镜头跳戏。</span></div>
+          <div class="spec-row"><span class="spec-num">03</span><span class="spec-name">逐秒动态与场景变换</span><span class="spec-desc">按 <code>00:00–00:01</code>、<code>00:01–00:03</code> 精确写清每一秒人物微表情动作、场景光线切换与镜头推拉摇移。</span></div>
+          <div class="spec-row"><span class="spec-num">04</span><span class="spec-name">可直接复制的 Prompt</span><span class="spec-desc">含静帧与视频双版本提示词，自动过审核词安全转译，并前置写死“不要背景音乐，不要字幕，开场不要黑屏”。</span></div>
+          <div class="spec-row"><span class="spec-num">05</span><span class="spec-name">人物台词与表演</span><span class="spec-desc">明确角色台词、情绪停顿与口型三七策略（30% 核心戏正脸对口型，70% 切反应镜/过肩/旁白）。</span></div>
+          <div class="spec-row"><span class="spec-num">06</span><span class="spec-name">音色生成设定</span><span class="spec-desc">全片锁定的角色声线质感、年龄感、语速与情绪提示词，保障跨集跨镜声音统一。</span></div>
+          <div class="spec-row"><span class="spec-num">07</span><span class="spec-name">音效与配乐提示词</span><span class="spec-desc">拆分环境底噪、精确到秒的动作拟音 SFX 以及 BGM 情绪推升与 0.5 秒音乐骤停（Music Drop）炸点。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 6: Obsidian Studio Finale -->
+  <section class="dark-band">
+    <div class="container">
+      <div class="finale-card reveal">
+        <div>
+          <p class="kicker">LIVE INTERACTIVE WORKBENCH</p>
+          <h2>看一眼真正可投产的<br/>电影级分镜工作台。</h2>
+          <p>仓库内置零依赖 Python 生产工具链（<code>init_project.py</code> · <code>check_production.py</code> · <code>export_deliverables.py</code>），一键产出交互式 HTML 分镜看板、SVG 情绪心电图、剪映 UTF-8 <code>.srt</code> 字幕与整集批量 Prompt 包。</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn-primary" href="./demo.html">打开《末班地铁13号乘客》工作台</a>
+            <a class="btn-outline" href="https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill" target="_blank" rel="noopener">浏览 GitHub 仓库 ›</a>
+          </div>
+        </div>
+        <div class="finale-metrics">
+          <div class="f-metric"><b>0 依赖</b><span>纯 Python 3 标准库运行</span></div>
+          <div class="f-metric"><b>0 悬空</b><span>资产 ID 确定性交叉校验</span></div>
+          <div class="f-metric"><b>SRT</b><span>一键导出剪映标准字幕</span></div>
+          <div class="f-metric"><b>HTML</b><span>本地持久化勾选进度看板</span></div>
+        </div>
+      </div>
+
+      <div class="eco-strip">
+        <span>GOOGLE ANTIGRAVITY</span>
+        <span>CLAUDE CODE</span>
+        <span>OPENAI CODEX</span>
+        <span>CURSOR</span>
+        <span>WINDSURF</span>
+        <span>GITHUB COPILOT</span>
+        <span>OPENCLAW</span>
+        <span>COZE 扣子</span>
+        <span>DIFY</span>
+        <span>CHATGPT GPTS</span>
+      </div>
+    </div>
+  </section>
 </main>
 
+<footer>
+  <div class="footer-inner">
+    <span>MIT License · AI Film &amp; Drama Creator Skill v1.3.0</span>
+    <span>
+      <a href="./demo.html">交互工作台 Demo</a> ·
+      <a href="https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills Standard</a>
+    </span>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script>
-const INSTALL_SNIPPETS = {
+const INSTALLS = {
   npx: "npx skills add chiquitalpmihor1196-blip/ai-film-drama-creator-skill -g",
   claude: "/plugin marketplace add chiquitalpmihor1196-blip/ai-film-drama-creator-skill\n/plugin install ai-film-drama-creator@ai-film-drama-creator-marketplace",
   sh: "git clone https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill.git\ncd ai-film-drama-creator-skill && ./scripts/install.sh --global all",
   ps1: "git clone https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill.git\ncd ai-film-drama-creator-skill; .\\scripts\\install.ps1 -Global -Agents all",
-  chat: "1. 复制仓库中的 adapters/system-prompt-compact.md 粘贴至 System Prompt\n2. 上传 adapters/system-prompt-full.md 作为知识库文件（适用于 Coze / Dify / GPTs / 豆包 / Gems）"
+  chat: "1. 复制 adapters/system-prompt-compact.md 粘贴至 System Prompt\n2. 上传 adapters/system-prompt-full.md 作为知识库（支持 Coze / Dify / GPTs / 豆包 / Gems）"
 };
 
-function setTab(key, btn) {
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+function setInstall(key, btn) {
+  btn.parentElement.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
-  document.getElementById("installCode").textContent = INSTALL_SNIPPETS[key];
+  document.getElementById("cmdText").textContent = INSTALLS[key];
 }
 
-function copyInstall(btn) {
-  const text = document.getElementById("installCode").textContent;
-  navigator.clipboard.writeText(text).then(() => {
-    const old = btn.textContent;
-    btn.textContent = "已复制 ✓";
-    setTimeout(() => btn.textContent = old, 1400);
-  });
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function copyRaw(text, msg = "已复制到剪贴板") {
+  navigator.clipboard.writeText(text).then(() => showToast(msg));
+}
+
+function copyById(id, msg) {
+  copyRaw(document.getElementById(id).textContent, msg);
+}
+
+function toggleDrawer() {
+  const btn = document.getElementById("menuBtn");
+  const drawer = document.getElementById("mobileDrawer");
+  const isOpen = drawer.classList.toggle("open");
+  btn.setAttribute("aria-expanded", String(isOpen));
+  drawer.setAttribute("aria-hidden", String(!isOpen));
+  document.body.style.overflow = isOpen ? "hidden" : "";
+}
+function closeDrawer() {
+  const btn = document.getElementById("menuBtn");
+  const drawer = document.getElementById("mobileDrawer");
+  drawer.classList.remove("open");
+  btn.setAttribute("aria-expanded", "false");
+  drawer.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+const GATES = [
+  {
+    code: "GATE 01 · PROPOSAL-FIRST",
+    title: "一句话默认提案 + 双导演 A/B 试味",
+    desc: "绝不向新手甩出一堆空白填空题。根据用户的一句话，制片人与总导演立刻配好一套完整《立项提案》（目标画像、漫剧/短剧/电影形态、大师导演色板与画幅规格），并对全片最抓人的核心 1 镜提供 Cut A / Cut B 双风格盲选预览。你只需回“继续”或改其中一项。",
+    lead: "制片人 + 总导演",
+    output: "《默认最优立项提案》+ 2 套备选导演流派 / 核心镜 A/B 试味",
+    guard: "若无灵感，可直接从 10 大 2026 爆款配方卡（R01–R10）一键开拍"
+  },
+  {
+    code: "GATE 02 · EXCELLENCE CHECK",
+    title: "5 维拔高门控 + 情绪心电图 + 强制确认",
+    desc: "编剧与总导演交付剧本前，必须在内部强制通过 5 维品质自审与冷观众静音测试：黄金前 3 秒钩子、贯穿全片的视觉符号道具、预期违背反转、100% 潜台词去说教，并绘制 1–10 能量曲线标注 0.5 秒静音骤停炸点。",
+    lead: "编剧 + 总导演",
+    output: "《导演定调卡》+《情绪心电图》+《分场剧本》（连载附记忆表）",
+    guard: "严格暂停等待出品人拍板确认；未确认前绝不盲拆资产与分镜"
+  },
+  {
+    code: "GATE 03 · ASSET CANON",
+    title: "人物三视图 & 场景三视图 + 5 维看图审片",
+    desc: "提取全剧所有主角、核心场景与关键道具，分配唯一资产编号（@CH-01 / @SC-01 / @P-01），输出正面/侧面/背面三视图、情绪战损派生卡、3×3 九宫格连贯垫图与角色固定音色卡。用户将生好的图传回后，美术指导按 5 维标准验收并直接给一键修图 Prompt。",
+    lead: "美术指导 + 声音指导",
+    output: "《全局风格锚点》+ 全套三视图/九宫格提示词 + 标准本地文件命名表",
+    guard: "锁定资产编号与不可变特征词，后续所有分镜零改写"
+  },
+  {
+    code: "GATE 04 · 7-FIELD SHOT SPEC",
+    title: "导演逻辑分镜 + 逐秒七项硬性规范",
+    desc: "按景别跳档、180° 轴线与视线匹配拆解全片分镜。每一镜强制写满：调用资产、连戏方法（首帧/尾帧/首尾帧/多图/I2V）、精确到每一秒的人物与场景变换、前置禁 BGM/字幕的视频 Prompt、台词、音色设定与音效配乐。",
+    lead: "总导演 + 分镜师 + 摄影生成指导 + 声音指导",
+    output: "防偷懒分批交付的完整 7 项规范分镜卡（超 6 镜按每批 4–6 镜全量输出）",
+    guard: "交稿前自动执行审核风险词安全视觉转译，支持 480P 样片先行控本"
+  },
+  {
+    code: "GATE 05 · TIMELINE & PACKAGING",
+    title: "剪映时间线轨道施工图 + 爆款发布包装",
+    desc: "彻底打通最后一公里：输出按成片秒数排布的剪映/PR 时间线施工图（掐头去尾、1.15x 微加速、J/L-Cut、四层音轨 dB 配比）、呼应导演色板的顶层 LUT 与安全区字幕规范，并附赠高点击封面图 Prompt 与 3 个备选爆款标题。",
+    lead: "剪辑与调色师 + 声音指导 + 制片人",
+    output: "《时间线轨道施工图》+ UTF-8 .srt 字幕 + 交互式 HTML 工作台 + 封面标题包",
+    guard: "按终审 QA 清单核验连戏、口型、响度与 AIGC 合规声明后放行"
+  }
+];
+
+function selectGate(idx, btn) {
+  document.querySelectorAll(".gate-tab").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const g = GATES[idx];
+  document.getElementById("gateDetail").innerHTML = `
+    <div>
+      <p class="kicker" style="color:var(--amber);margin-bottom:8px;">${g.code}</p>
+      <h3>${g.title}</h3>
+      <p>${g.desc}</p>
+    </div>
+    <div class="gate-meta-box">
+      <div class="gate-meta-row"><span>主责岗位</span>${g.lead}</div>
+      <div class="gate-meta-row"><span>标准交付物</span>${g.output}</div>
+      <div class="gate-meta-row"><span>门控机制</span>${g.guard}</div>
+    </div>
+  `;
 }
 
 const DIRECTORS = [
-  { cat:"cn", name:"王家卫", tag:"港风虐恋 / 都市情绪", colors:["#1A4D3E","#8B1E1E","#D99B26"], desc:"前景门框/玻璃偷窥遮挡、贴脸广角、抽帧慢门残影与潮湿霓虹。", prompt:"90年代香港潮湿电影质感，前景门框/玻璃局部遮挡构图，暗荧光青绿阴影搭配浓郁琥珀红与暖黄钨丝灯光，轻微慢门运动模糊，35mm胶片粗颗粒，浅景深。" },
-  { cat:"cn", name:"张艺谋", tag:"古风权谋 / 水墨史诗", colors:["#B81D13","#16324F","#D8D9D5"], desc:"极致单一象征纯色或黑白灰水墨雨雾，宏大中轴对称与强逆光剪影。", prompt:"东方史诗武侠电影质感，极致浓烈朱砂红主导色彩美学（或黑白灰水墨宣纸色调），宏大中轴对称构图，漫天落叶/细雨慢动作，强烈逆光勾勒人物剪影与体积光雾。" },
-  { cat:"cn", name:"姜文", tag:"民国爽剧 / 黑色喜剧", colors:["#E09F3E","#9E2A2B","#2B1D14"], desc:"低机位侵略性广角仰拍、炙热暖金硬质阳光、柯达胶片颗粒与快节奏张力。", prompt:"民国复古狂放电影质感，低机位广角仰拍极具压迫感，炽热高饱和暖金日光搭配砖红与深褐阴影，硬质阳光光束，粗粝柯达35mm胶片颗粒，充满荒诞戏剧张力。" },
-  { cat:"cn", name:"刁亦男 / 毕赣", tag:"雨夜悬疑 / 规则怪谈", colors:["#0E3B43","#C72C6F","#A6E3D0"], desc:"湿冷城中村雨夜、廉价霓虹积水倒影、浓雾实景光与迷宫长镜跟拍。", prompt:"中国新黑色悬疑电影质感，凌晨潮湿雨夜老街实景，湿冷深青蓝暗部交织廉价霓虹品红与苍白荧光绿，湿滑积水地面强烈倒影，浓重夜雾，35mm写实暗部噪点。" },
-  { cat:"cn", name:"徐克 / 东方志怪派", tag:"中式志怪 / 仙侠反差", colors:["#162B3A","#E67E22","#2ECC71"], desc:"幽蓝月雾与诡谲暖橙灯笼轮廓光，纱幔衣袂剧烈翻飞的低角广角动势。", prompt:"东方奇幻志怪电影质感，幽深青蓝月夜薄雾与飘逸纱幔，暖橙古灯笼与烛火勾勒诡谲轮廓光，低机位广角动态构图，华丽暗黑古风细节，电影级体积烟雾。" },
-  { cat:"intl", name:"丹尼斯·维伦纽瓦", tag:"巨物科幻 / 末世废土", colors:["#C9A66B","#7A8288","#243442"], desc:"巨物恐惧症极广角尺度反差、低饱和沙金/铅蓝、极简几何阴影与厚重大气透视。", prompt:"史诗科幻极简主义电影质感，极广角大远景制造渺小人物与巨型几何建筑的强烈尺度反差，低饱和沙金与雾灰冷铅蓝色调，厚重沙尘大气透视，锐利几何阴影，2.39:1宽银幕。" },
-  { cat:"intl", name:"克里斯托弗·诺兰", tag:"硬核科幻 / 商业悬疑", colors:["#2B4157","#1B1F24","#E07A2F"], desc:"IMAX 70mm 实拍冷钢蓝无廉价滤镜感、深景深建筑空间与交叉蒙太奇时间压迫。", prompt:"IMAX 70mm 实拍科幻悬疑大片质感，冷峻钢蓝与写实混凝土灰色调，超高解析度自然材质与真实皮肤纹理，深景深宏大现代建筑空间，冷硬实景光源，零廉价滤镜感。" },
-  { cat:"intl", name:"大卫·芬奇", tag:"心理惊悚 / 刑侦反转", colors:["#141E22","#556B2F","#C4A459"], desc:"阴沉青黑与病态黄绿低照度顶光、手术刀般机械锁定追踪机位。", prompt:"暗黑心理悬疑电影质感，阴沉青黑与病态黄绿冷色调，昏暗室内顶部冷荧光灯与单侧微弱台灯实景布光，深沉暗部阴影，手术刀般精准平稳锁定追踪机位。" },
-  { cat:"intl", name:"韦斯·安德森", tag:"荒诞喜剧 / 精致童话", colors:["#F2C6C2","#A8D8B9","#E5B84B"], desc:"100% 绝对中心轴对称、复古马卡龙粉彩撞色、水平横移与微缩模型舞台感。", prompt:"复古童话绘本舞台电影质感，绝对100%中心轴对称正面平视构图，高明度马卡龙粉彩撞色（奶油粉、薄荷绿、芥末黄），复古精致道具陈列，柔和均匀漫射光。" },
-  { cat:"intl", name:"昆汀·塔伦蒂诺", tag:"复仇爽剧 / 复古暴力美学", colors:["#D4A037","#A61C1C","#111111"], desc:"70年代柯达暖黄+猩红黑西装高反差、标志性后备箱低机位仰拍与对峙特写。", prompt:"70年代复古犯罪动作电影质感，极具威慑力的低机位仰拍构图，浓郁柯达胶片暖黄与高饱和猩红、深黑高反差撞色，硬朗实景光影与粗粝35mm复古胶片颗粒。" },
-  { cat:"anime", name:"新海诚", tag:"青春恋爱 / 都市奇幻漫剧", colors:["#1B5E9E","#D6689C","#FF8C61"], desc:"2/3 超广角澄澈天空晚霞、极致丁达尔体积光束与细腻玻璃雨滴微粒反光。", prompt:"极致光影日系剧场版动画风格，高饱和澄澈钴蓝天空与瑰丽紫橙晚霞云海，强烈丁达尔体积光束与唯美镜头光晕，细腻玻璃积水反光与漂浮尘埃微粒，干净赛璐璐线条。" },
-  { cat:"anime", name:"今敏", tag:"规则怪谈 / 烧脑惊悚漫剧", colors:["#2E3B4E","#C82829","#E2E8F0"], desc:"冷峻成人写实比例、都市灰蓝突现猩红警报、镜面扭曲与神级匹配剪辑。", prompt:"写实成人向心理惊悚日漫电影风格，冷峻写实人物比例与细腻手绘阴影，压抑都市灰蓝色调突现猩红警报与霓虹反光，镜面反射构图，广角逼近特写，虚实交错悬疑感。" },
-  { cat:"anime", name:"宫崎骏 / 吉卜力", tag:"治愈奇幻 / 美食萌宠", colors:["#4F8A4B","#5CA4D6","#F5EEDB"], desc:"手绘水彩微风草浪、巨型蓬松积雨云与温暖奶油自然漫射光。", prompt:"经典手绘水彩奇幻动画电影风格，明快翠绿草地、巨型蓬松积雨云与湛蓝晴空，温暖奶油柔和自然漫射光，细腻水粉笔触背景与干净温和手绘线条，充满微风律动与治愈气息。" },
-  { cat:"anime", name:"国漫巅峰派", tag:"玄幻修仙 / 水墨燃斗", colors:["#12151C","#E6B422","#D9381E"], desc:"玄黑鎏金 3D 电影厚涂 或 豪放泼墨飞白 + 烈焰朱红大广角冲击构图。", prompt:"顶级国漫电影厚涂渲染质感（或粗粝水墨武侠风），深邃玄黑暗调背景衬托璀璨鎏金与青蓝灵气粒子光效，强烈边缘轮廓光，大广角透视冲击构图与动态速度线。" }
+  { cat:"cn", name:"王家卫", tag:"港风虐恋 · 都市情绪", colors:["#1A4D3E","#8B1E1E","#D99B26"], desc:"前景门框与雨滴玻璃偷窥遮挡、贴脸广角、抽帧慢门运动残影与潮湿霓虹溢色。", prompt:"90年代香港潮湿电影质感，前景门框/玻璃局部遮挡构图，暗荧光青绿阴影搭配浓郁琥珀红与暖黄钨丝灯光，轻微慢门运动模糊，35mm胶片粗颗粒，浅景深。" },
+  { cat:"cn", name:"张艺谋", tag:"古风权谋 · 水墨史诗", colors:["#B81D13","#16324F","#D8D9D5"], desc:"极致单一象征纯色或黑白灰水墨雨雾，宏大建筑中轴对称与强逆光体积剪影。", prompt:"东方史诗武侠电影质感，极致浓烈朱砂红主导色彩美学（或黑白灰水墨宣纸色调），宏大中轴对称构图，漫天落叶/细雨慢动作，强烈逆光勾勒人物剪影与体积光雾。" },
+  { cat:"cn", name:"姜文", tag:"民国爽剧 · 黑色喜剧", colors:["#E09F3E","#9E2A2B","#2B1D14"], desc:"低机位侵略性广角仰拍、炙热暖金硬质直射阳光、粗粝柯达胶片与高密快切。", prompt:"民国复古狂放电影质感，低机位广角仰拍极具压迫感，炽热高饱和暖金日光搭配砖红与深褐阴影，硬质阳光光束，粗粝柯达35mm胶片颗粒，充满荒诞戏剧张力。" },
+  { cat:"cn", name:"刁亦男 / 毕赣", tag:"雨夜悬疑 · 规则怪谈", colors:["#0E3B43","#C72C6F","#A6E3D0"], desc:"湿冷凌晨雨夜老街、廉价霓虹在湿滑积水中强烈倒影、浓重夜雾与迷宫跟拍。", prompt:"中国新黑色悬疑电影质感，凌晨潮湿雨夜老街实景，湿冷深青蓝暗部交织廉价霓虹品红与苍白荧光绿，湿滑积水地面强烈倒影，浓重夜雾，35mm写实暗部噪点。" },
+  { cat:"cn", name:"徐克 / 东方志怪", tag:"中式志怪 · 仙侠反差", colors:["#162B3A","#E67E22","#2ECC71"], desc:"幽冥靛蓝月雾配暖橙古灯笼轮廓光，纱幔衣袂剧烈翻飞的低角广角动势。", prompt:"东方奇幻志怪电影质感，幽深青蓝月夜薄雾与飘逸纱幔，暖橙古灯笼与烛火勾勒诡谲轮廓光，低机位广角动态构图，华丽暗黑古风细节，电影级体积烟雾。" },
+  { cat:"intl", name:"丹尼斯·维伦纽瓦", tag:"巨物科幻 · 末世废土", colors:["#C9A66B","#7A8288","#243442"], desc:"巨物恐惧症极广角尺度反差、低饱和沙金与雾灰铅蓝、锐利几何阴影与大气透视。", prompt:"史诗科幻极简主义电影质感，极广角大远景制造渺小人物与巨型几何建筑的强烈尺度反差，低饱和沙金与雾灰冷铅蓝色调，厚重沙尘大气透视，锐利几何阴影，2.39:1宽银幕。" },
+  { cat:"intl", name:"克里斯托弗·诺兰", tag:"硬核科幻 · 商业悬疑", colors:["#2B4157","#1B1F24","#E07A2F"], desc:"IMAX 70mm 实拍冷钢蓝无廉价滤镜感、深景深建筑空间与交叉蒙太奇时间压迫。", prompt:"IMAX 70mm 实拍科幻悬疑大片质感，冷峻钢蓝与写实混凝土灰色调，超高解析度自然材质与真实皮肤纹理，深景深宏大现代建筑空间，冷硬实景光源，零廉价滤镜感。" },
+  { cat:"intl", name:"大卫·芬奇", tag:"心理惊悚 · 刑侦反转", colors:["#141E22","#556B2F","#C4A459"], desc:"阴沉青黑与病态黄绿低照度顶光、手术刀般机械精准锁定追踪机位。", prompt:"暗黑心理悬疑电影质感，阴沉青黑与病态黄绿冷色调，昏暗室内顶部冷荧光灯与单侧微弱台灯实景布光，深沉暗部阴影，手术刀般精准平稳锁定追踪机位。" },
+  { cat:"intl", name:"韦斯·安德森", tag:"荒诞喜剧 · 精致童话", colors:["#F2C6C2","#A8D8B9","#E5B84B"], desc:"100% 绝对中心轴对称、高明度马卡龙粉彩撞色、水平轨道横移与微缩模型舞台感。", prompt:"复古童话绘本舞台电影质感，绝对100%中心轴对称正面平视构图，高明度马卡龙粉彩撞色（奶油粉、薄荷绿、芥末黄），复古精致道具陈列，柔和均匀漫射光。" },
+  { cat:"intl", name:"昆汀·塔伦蒂诺", tag:"复仇爽剧 · 复古美学", colors:["#D4A037","#A61C1C","#111111"], desc:"70年代柯达暖黄与猩红深黑高反差硬光、标志性后备箱仰拍与张力对峙特写。", prompt:"70年代复古犯罪动作电影质感，极具威慑力的低机位仰拍构图，浓郁柯达胶片暖黄与高饱和猩红、深黑高反差撞色，硬朗实景光影与粗粝35mm复古胶片颗粒。" },
+  { cat:"anime", name:"新海诚", tag:"青春恋爱 · 都市奇幻", colors:["#1B5E9E","#D6689C","#FF8C61"], desc:"超广角澄澈钴蓝天空与瑰丽紫橙晚霞、极致丁达尔光束与细腻玻璃雨滴微粒反光。", prompt:"极致光影日系剧场版动画风格，高饱和澄澈钴蓝天空与瑰丽紫橙晚霞云海，强烈丁达尔体积光束与唯美镜头光晕，细腻玻璃积水反光与漂浮尘埃微粒，干净赛璐璐线条。" },
+  { cat:"anime", name:"今敏", tag:"规则怪谈 · 心理惊悚", colors:["#2E3B4E","#C82829","#CBD5E1"], desc:"冷峻成人写实比例、压抑都市灰蓝突现猩红警报、镜面扭曲与神级匹配剪辑。", prompt:"写实成人向心理惊悚日漫电影风格，冷峻写实人物比例与细腻手绘阴影，压抑都市灰蓝色调突现猩红警报与霓虹反光，镜面反射构图，广角逼近特写，虚实交错悬疑感。" },
+  { cat:"anime", name:"宫崎骏 / 吉卜力", tag:"治愈奇幻 · 美食萌宠", colors:["#4F8A4B","#5CA4D6","#F5EEDB"], desc:"手绘水彩微风草浪、巨型蓬松积雨云与温暖奶油自然漫射光。", prompt:"经典手绘水彩奇幻动画电影风格，明快翠绿草地、巨型蓬松积雨云与湛蓝晴空，温暖奶油柔和自然漫射光，细腻水粉笔触背景与干净温和手绘线条，充满微风律动与治愈气息。" },
+  { cat:"anime", name:"国漫巅峰派", tag:"玄幻修仙 · 水墨燃斗", colors:["#12151C","#E6B422","#D9381E"], desc:"玄黑鎏金 3D 电影厚涂 或 豪放泼墨飞白 + 烈焰朱红大广角透视冲击构图。", prompt:"顶级国漫电影厚涂渲染质感（或粗粝水墨武侠风），深邃玄黑暗调背景衬托璀璨鎏金与青蓝灵气粒子光效，强烈边缘轮廓光，大广角透视冲击构图与动态速度线。" }
 ];
 
-function renderDirectors(cat = "all") {
+function renderDirectors(cat, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
   const grid = document.getElementById("dirGrid");
-  grid.innerHTML = DIRECTORS.filter(d => cat === "all" || d.cat === cat).map(d => `
-    <div class="dir-card">
-      <div class="dir-top"><strong>${d.name}</strong><span class="dir-tag">${d.tag}</span></div>
-      <div class="swatches">${d.colors.map(c => `<span class="sw" style="background:${c}">${c}</span>`).join("")}</div>
-      <p class="dir-desc">${d.desc}</p>
-      <pre class="prompt-mini">${d.prompt}</pre>
-      <div><button class="copy-mini" onclick="copyTextBtn(this)">复制导演风格锚点</button></div>
-    </div>
+  const list = DIRECTORS.filter(d => cat === "all" || d.cat === cat);
+  grid.innerHTML = list.map((d, i) => `
+    <article class="dir-card">
+      <div class="lut-bar">${d.colors.map(c => `<span style="background:${c}"></span>`).join("")}</div>
+      <div class="dir-body">
+        <div class="dir-head"><h3>${d.name}</h3><span class="dir-genre">${d.tag}</span></div>
+        <div class="hex-row">${d.colors.map(c => `<span class="hex-dot"><i style="background:${c}"></i>${c}</span>`).join("")}</div>
+        <p class="dir-notes">${d.desc}</p>
+        <p class="dir-prompt">${d.prompt}</p>
+        <div class="dir-foot"><button class="copy-subtle" onclick="copyRaw(DIRECTORS[${DIRECTORS.indexOf(d)}].prompt, '已复制 ${d.name} 风格锚点')">复制风格锚点</button></div>
+      </div>
+    </article>
   `).join("");
 }
 
-function filterDir(cat, btn) {
-  document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
-  renderDirectors(cat);
-}
-
 const RECIPES = [
-  { id:"R01", title:"中式志怪反差喜剧", cmd:"我想按 R01 配方做一个 45 秒中式志怪反差喜剧 AI 短片：威严捉妖师闯入破庙，结果小妖们排排坐递烤红薯加油" },
-  { id:"R02", title:"规则怪谈都市微恐", cmd:"我想按 R02 配方做一个 30 秒规则怪谈 AI 漫剧：凌晨末班地铁显示实载13人，车厢里却只能数出12个活人" },
-  { id:"R03", title:"废土机械反差萌", cmd:"我想按 R03 配方做一个废土清道夫机器人在末世偶遇一条红裙子、瞬间切花痴LED表情的 45 秒 3D 漫剧" },
-  { id:"R04", title:"古人开麦说唱 MV", cmd:"我想按 R04 配方做一个李白杜甫苏轼在暗黑小酒馆围着立式麦克风吐槽职场贬谪的 AI 说唱短片" },
-  { id:"R05", title:"都市逆袭打脸微短剧", cmd:"我想按 R05 配方做一个 60 秒竖屏 AI 真人爽剧：外卖员在高级餐厅遭经理嘲讽，亮出黑卡竟是集团大老板" },
-  { id:"R06", title:"高燃修仙觉醒国漫", cmd:"我想按 R06 配方做一个 45 秒玄黑鎏金国漫：废柴外门弟子绝境重伤，瞳孔燃起金焰一剑破阵" },
-  { id:"R07", title:"巨物科幻概念大片", cmd:"我想按 R07 配方做一个 60 秒 2.39:1 宽银幕 AI 科幻概念片：独行宇航员在沙暴尽头唤醒埋藏千年的巨型方碑" },
-  { id:"R08", title:"萌宠拟人职场吐槽", cmd:"我想按 R08 配方做一个 30 秒韦斯安德森对称风短片：穿西装打领带的橘猫总监一本正经吐槽周一早会" },
-  { id:"R09", title:"吉卜力治愈深夜食堂", cmd:"我想按 R09 配方做一个 40 秒宫崎骏+新海诚风治愈短片：雨夜加班后走进海边小拉面馆，热气腾腾一碗面治愈疲惫" },
-  { id:"R10", title:"品牌高反转剧情广告", cmd:"我想按 R10 配方做一个 30 秒好莱坞谍战质感反转广告：特工深陷绝境，关键时刻掏出一瓶冰美式神反转破局" }
+  { id:"R01", title:"中式志怪反差喜剧", format:"AI 漫剧 / 奇幻 · 9:16", director:"徐克奇幻 + 张艺谋水墨", prop:"古灯笼 / 烤红薯等反差现代零食", hook:"庄严驱魔大场面 → 镜头急摇刹车切排排坐递零食的小妖", cmd:"我想按 R01 配方做一个 45 秒中式志怪反差喜剧 AI 短片：威严捉妖师闯入破庙，结果小妖们排排坐递烤红薯加油" },
+  { id:"R02", title:"规则怪谈都市微恐", format:"AI 漫剧（韩/日漫）· 9:16", director:"今敏 + 大卫·芬奇", prop:"车厢人数 LED 电子屏 / 镜面车窗", hook:"凌晨末班车广播违背常理报数 → 0.5s 静音骤停倒影惊吓", cmd:"我想按 R02 配方做一个 30 秒规则怪谈 AI 漫剧：凌晨末班地铁显示实载13人，车厢里却只能数出12个活人" },
+  { id:"R03", title:"废土机械反差萌", format:"3D 风格化漫剧 · 16:9 / 9:16", director:"维伦纽瓦废土 + 韦斯·安德森反差", prop:"机器人 LED 表情面罩 / 红裙", hook:"末世废土冰冷危机 → 机器人亮出“花痴/耍酷”表情卡反差破局", cmd:"我想按 R03 配方做一个废土清道夫机器人在末世偶遇一条红裙子、瞬间切花痴LED表情的 45 秒 3D 漫剧" },
+  { id:"R04", title:"古人开麦说唱 MV", format:"AI 音乐群像短片 · 16:9", director:"王家卫酒馆 + 手持 Livehouse", prop:"复古立式麦克风 / 观众手机闪光灯", hook:"古人在昏暗酒馆围着麦克风唱现代租房与职场困境 → 音频锁鼓点", cmd:"我想按 R04 配方做一个李白杜甫苏轼在暗黑小酒馆围着立式麦克风吐槽职场贬谪的 AI 说唱短片" },
+  { id:"R05", title:"都市逆袭打脸微短剧", format:"AI 真人微短剧 · 9:16", director:"姜文张力 + 诺兰实拍无滤镜", prop:"黑金 VIP 卡 / 烫金合同特写", hook:"第 1 秒当众羞辱 → 反派狂笑后身份道具亮出全场石化", cmd:"我想按 R05 配方做一个 60 秒竖屏 AI 真人爽剧：外卖员在高级餐厅遭经理嘲讽，亮出黑卡竟是集团大老板" },
+  { id:"R06", title:"高燃修仙觉醒国漫", format:"国漫厚涂 / 水墨 · 9:16", director:"国漫巅峰派（玄黑鎏金 / 泼墨）", prop:"觉醒金焰瞳孔 / 破碎古剑", hook:"绝境重伤遭嘲讽 → 瞳孔发光 + 180° 环绕运镜一击碾压", cmd:"我想按 R06 配方做一个 45 秒玄黑鎏金国漫：废柴外门弟子绝境重伤，瞳孔燃起金焰一剑破阵" },
+  { id:"R07", title:"巨物科幻概念大片", format:"AI 概念电影 · 2.39:1 宽银幕", director:"丹尼斯·维伦纽瓦 + 诺兰", prop:"渺小宇航员剪影 / 巨型几何方碑", hook:"寂静沙暴大远景建立渺小尺度 → 巨物苏醒低频轰鸣", cmd:"我想按 R07 配方做一个 60 秒 2.39:1 宽银幕 AI 科幻概念片：独行宇航员在沙暴尽头唤醒埋藏千年的巨型方碑" },
+  { id:"R08", title:"萌宠拟人职场吐槽", format:"写实拟人短剧 · 9:16", director:"韦斯·安德森对称 + 温暖自然光", prop:"迷你工牌 / 咖啡杯 / 笔记本电脑", hook:"穿西装的橘猫总监正对镜头严肃开会 → 毒舌吐槽周一早会", cmd:"我想按 R08 配方做一个 30 秒韦斯安德森对称风短片：穿西装打领带的橘猫总监一本正经吐槽周一早会" },
+  { id:"R09", title:"吉卜力治愈深夜食堂", format:"手绘治愈短片 · 16:9", director:"宫崎骏 + 新海诚", prop:"冒热气的拉面 / 雨夜路灯 / 浅海电车", hook:"极致细腻食物蒸汽与雨声 ASMR → 一句温柔潜台词治愈疲惫", cmd:"我想按 R09 配方做一个 40 秒宫崎骏+新海诚风治愈短片：雨夜加班后走进海边小拉面馆，热气腾腾一碗面治愈疲惫" },
+  { id:"R10", title:"品牌高反转剧情广告", format:"电影级反转 TCV · 9:16 / 16:9", director:"昆汀复古反差 / 诺兰写实质感", prop:"品牌核心产品作为破局神器", hook:"20 秒好莱坞谍战危机 → 关键时刻掏出产品神反转化解", cmd:"我想按 R10 配方做一个 30 秒好莱坞谍战质感反转广告：特工深陷绝境，关键时刻掏出一瓶冰美式神反转破局" }
 ];
 
-document.getElementById("recipeGrid").innerHTML = RECIPES.map(r => `
-  <div class="recipe-card">
-    <div>
-      <div class="recipe-head"><span class="rid">${r.id}</span><strong>${r.title}</strong></div>
-      <p style="margin-top:8px;">“${r.cmd}”</p>
+function renderRecipes() {
+  const list = document.getElementById("recipeList");
+  list.innerHTML = RECIPES.map((r, i) => `
+    <button class="recipe-btn ${i === 0 ? "active" : ""}" role="tab" onclick="selectRecipe(${i}, this)">
+      <code>${r.id}</code><span>${r.title}</span>
+    </button>
+  `).join("");
+  selectRecipe(0);
+}
+
+function selectRecipe(idx, btn) {
+  if (btn) {
+    document.querySelectorAll(".recipe-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  const r = RECIPES[idx];
+  document.getElementById("recipeDetail").innerHTML = `
+    <p class="kicker" style="margin-bottom:8px;">RECIPE ${r.id} · READY TO SHOOT</p>
+    <h3>${r.title}</h3>
+    <div class="recipe-specs">
+      <div class="rspec"><span>推荐形态与画幅</span><strong>${r.format}</strong></div>
+      <div class="rspec"><span>导演流派混搭</span><strong>${r.director}</strong></div>
+      <div class="rspec"><span>核心视觉母题道具</span><strong>${r.prop}</strong></div>
+      <div class="rspec"><span>黄金 3 秒钩子公式</span><strong>${r.hook}</strong></div>
     </div>
-    <div><button class="copy-mini" data-cmd="${r.cmd.replace(/"/g,'&quot;')}" onclick="copyCmd(this)">复制一句话开拍词</button></div>
-  </div>
-`).join("");
-
-function copyTextBtn(btn) {
-  const pre = btn.parentElement.previousElementSibling;
-  navigator.clipboard.writeText(pre.textContent).then(() => {
-    const old = btn.textContent; btn.textContent = "已复制 ✓";
-    setTimeout(() => btn.textContent = old, 1400);
-  });
+    <p class="kicker" style="margin-bottom:8px;">ONE-SENTENCE LAUNCH PROMPT</p>
+    <div class="starter-box">“${r.cmd}”</div>
+    <button class="btn-primary" onclick="copyRaw(RECIPES[${idx}].cmd, '已复制 ${r.id} 一句话开拍词')">复制这句话发给智能体</button>
+  `;
 }
 
-function copyCmd(btn) {
-  navigator.clipboard.writeText(btn.dataset.cmd).then(() => {
-    const old = btn.textContent; btn.textContent = "已复制 ✓";
-    setTimeout(() => btn.textContent = old, 1400);
-  });
-}
+/* Scroll reveal */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
+selectGate(0);
 renderDirectors("all");
+renderRecipes();
 </script>
 </body>
 </html>
