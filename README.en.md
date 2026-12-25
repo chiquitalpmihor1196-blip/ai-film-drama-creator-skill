@@ -40,20 +40,20 @@
 Works with **Google Antigravity, Claude Code, OpenAI Codex, Cursor, Windsurf, Gemini CLI, GitHub Copilot, OpenClaw, OpenCode, Cline, Aider, Kilo Code, Augment**, and more:
 
 ```bash
-npx skills add <YOUR_GITHUB_USER>/ai-film-drama-creator-skill
+npx skills add chiquitalpmihor1196-blip/ai-film-drama-creator-skill
 # Or install globally:
-npx skills add <YOUR_GITHUB_USER>/ai-film-drama-creator-skill -g
+npx skills add chiquitalpmihor1196-blip/ai-film-drama-creator-skill -g
 ```
 
 ### 2. Claude Code Plugin Marketplace
 ```text
-/plugin marketplace add <YOUR_GITHUB_USER>/ai-film-drama-creator-skill
+/plugin marketplace add chiquitalpmihor1196-blip/ai-film-drama-creator-skill
 /plugin install ai-film-drama-creator@ai-film-drama-creator-marketplace
 ```
 
 ### 3. Zero-Dependency Installer Scripts (macOS / Linux / Windows)
 ```bash
-git clone https://github.com/<YOUR_GITHUB_USER>/ai-film-drama-creator-skill.git
+git clone https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill.git
 cd ai-film-drama-creator-skill
 
 # macOS / Linux

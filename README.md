@@ -5,8 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Agent Skills Standard](https://img.shields.io/badge/Agent%20Skills-agentskills.io-green.svg)](https://agentskills.io)
 [![Compatible Agents](https://img.shields.io/badge/Works%20With-70%2B%20AI%20Agents-orange.svg)](#-支持的所有智能体与安装方式)
+[![Live Showcase](https://img.shields.io/badge/Live%20Website-GitHub%20Pages-f0b429.svg)](https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/)
 
-[中文文档](./README.md) | [English README](./README.en.md)
+🌐 **在线官网与交互分镜工作台**：[https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/](https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/) ｜ [中文文档](./README.md) ｜ [English README](./README.en.md)
 
 ---
 
@@ -48,27 +49,27 @@
 适用于 **Google Antigravity、Claude Code、OpenAI Codex、Cursor、Windsurf、Gemini CLI、GitHub Copilot、OpenClaw、OpenCode、Cline、Aider、Kilo Code、Augment** 等所有兼容 `npx skills` CLI 的智能体：
 
 ```bash
-# 将 <YOUR_GITHUB_USER> 替换为你推送后的 GitHub 用户名
-npx skills add <YOUR_GITHUB_USER>/ai-film-drama-creator-skill
+# 安装到当前项目
+npx skills add chiquitalpmihor1196-blip/ai-film-drama-creator-skill
 
 # 或安装到全局（所有项目生效）
-npx skills add <YOUR_GITHUB_USER>/ai-film-drama-creator-skill -g
+npx skills add chiquitalpmihor1196-blip/ai-film-drama-creator-skill -g
 
 # 指定某个智能体安装（例如 claude-code / cursor / codex / antigravity）
-npx skills add <YOUR_GITHUB_USER>/ai-film-drama-creator-skill --skill ai-film-drama-creator -a claude-code
+npx skills add chiquitalpmihor1196-blip/ai-film-drama-creator-skill --skill ai-film-drama-creator -a claude-code
 ```
 
 ### 方式二：Claude Code 原生插件市场安装
 仓库内置 `.claude-plugin/plugin.json` 与 `.claude-plugin/marketplace.json`：
 
 ```text
-/plugin marketplace add <YOUR_GITHUB_USER>/ai-film-drama-creator-skill
+/plugin marketplace add chiquitalpmihor1196-blip/ai-film-drama-creator-skill
 /plugin install ai-film-drama-creator@ai-film-drama-creator-marketplace
 ```
 
 ### 方式三：本地克隆 + 一键多智能体安装脚本（无需 Node.js）
 ```bash
-git clone https://github.com/<YOUR_GITHUB_USER>/ai-film-drama-creator-skill.git
+git clone https://github.com/chiquitalpmihor1196-blip/ai-film-drama-creator-skill.git
 cd ai-film-drama-creator-skill
 
 # macOS / Linux（安装到当前项目或加 -g 安装到全局）
