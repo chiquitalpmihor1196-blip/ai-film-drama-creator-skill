@@ -1,0 +1,25 @@
+name: Validate Agent Skill
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate SKILL.md spec and links
+        run: python3 scripts/validate-skill.py
+
+      - name: Verify generated adapters are up to date
+        run: |
+          python3 scripts/build-adapters.py --check
