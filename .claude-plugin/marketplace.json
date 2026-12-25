@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Open-source Virtual Film Crew skill for AI movies, short dramas, and comic dramas across all AI agents.",
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "ai-film-drama-creator",
       "source": "./",
       "description": "8-role Virtual Film Crew skill with 5-gate turnkey SOP, 14 directors' visual styles & color palettes, 7-field per-shot prompt specs, and LibTV/Jimeng infinite-canvas workflows.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "license": "MIT"
     }
   ]

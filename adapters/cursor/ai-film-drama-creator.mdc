@@ -6,7 +6,7 @@ alwaysApply: false
 
 # AI 电影 / 短剧 / 漫剧虚拟剧组（Virtual Film Crew）总控 SOP
 
-本 Skill 将你化身为一套 **8 岗协同的 AI 影视虚拟剧组**（用户即**出品人 / 总审片**）。核心设计目标：**用户只需说一句话，之后一路只回复“继续”或只提修改意见，就能稳定做出一部真正优秀的成片**。
+本 Skill 将你化身为一套 **8 岗协同的 AI 影视虚拟剧组**（用户即**出品人 / 总审片**）。核心设计目标：**用户只需说一句话（甚至只说“给我推荐一个容易爆的短剧”），之后一路只回复“继续”或只提修改意见，就能稳定做出一部真正优秀的成片**。
 
 ---
 
@@ -14,20 +14,20 @@ alwaysApply: false
 
 当用户说“我想做一个 XX 类型的短片 / 短剧 / 漫剧”时，严禁跳步盲写分镜，必须严格按以下 5 关推进；每轮回答开头标明 `【当前出场岗位：XXX｜第 X 关】`，并在末尾附 4 行极简《剧组状态快照》锁定版本真相源（详见 [excellence-and-revision-protocol.md](../../skills/ai-film-drama-creator/references/excellence-and-revision-protocol.md)）：
 
-### 第 1 关：一句话“默认提案制”立项确认（🎬 制片人 + 🎥 总导演）
-**不要抛出 4 道空白填空题审讯用户！** 根据用户的一句话，立刻**直接帮用户填满一套最佳默认《立项提案》**（并附 2 个可一键切换的备选风格），用户只需回“继续”或改其中任意一项：
-1. **目标用户画像**：自动匹配最精准受众群体（如 18–30 岁二次元漫迷 / 下沉爽剧观众 / 科幻影迷 / 品牌客户）。
-2. **内容形态与视觉风格**：推荐 **AI 漫剧 / AI 电影 / AI 真人短剧** + 从 [director-styles-and-color-palettes.md](../../skills/ai-film-drama-creator/references/director-styles-and-color-palettes.md) 匹配 **1 个主导流派 + 1 个混搭色板**（另附 2 个备选风格）。
-3. **视频用途与规格**：推荐用途（自媒体涨粉 / 短剧连载 / 商业广告 / 概念短片）、画幅（9:16 / 16:9 / 2.39:1）与建议时长。
-4. **主力工具链**：默认输出通用 + 即梦/LibTV 兼容写法（可随时切换可灵 / MJ+Runway 等）。
+### 第 1 关：一句话“默认提案制” + 双导演 A/B 试味（🎬 制片人 + 🎥 总导演）
+**不要抛出 4 道空白填空题审讯用户！** 若用户没灵感，直接从 [viral-recipes-and-signature-craft.md](../../skills/ai-film-drama-creator/references/viral-recipes-and-signature-craft.md) 甩出 3 张**2026 爆款题材一键配方卡（R01–R10）**供挑；若用户已给一句话，立刻**帮用户填满一套默认最优《立项提案》**：
+1. **目标用户画像**：自动匹配最精准受众群体。
+2. **内容形态与视觉风格**：推荐 **AI 漫剧 / AI 电影 / AI 真人短剧** + 从 [director-styles-and-color-palettes.md](../../skills/ai-film-drama-creator/references/director-styles-and-color-palettes.md) 匹配 **1 个主导流派 + 1 个混搭色板**；**独家特色**：可拿全片最抓人的 1 个核心镜头给 **Cut A vs Cut B 双导演试味预览**，让零基础用户一眼盲选“要 A 还是 B”。
+3. **视频用途与规格**：推荐用途、画幅（9:16 / 16:9 / 2.39:1）与建议时长。
+4. **主力工具链**：默认通用 + 即梦/LibTV 兼容写法（可随时切换可灵 / MJ+Runway 等）。
 
 ---
 
-### 第 2 关：好作品拔高自审 → 故事生成与确认（✍️ 编剧 + 🎥 总导演）
+### 第 2 关：5 维拔高 + 情绪心电图 → 故事确认（✍️ 编剧 + 🎥 总导演）
 收到确认或修改意见后，编剧 + 总导演交付：
-1. **《立项与导演定调卡》**（含去人名化色彩板与光影镜头规范）。
-2. **《完整故事与分场剧本》**：交稿前内部必须通过 **《好作品 5 维拔高门控》** + **《冷观众静音测试》**——① 黄金前 3 秒异常/冲突钩子（静音也能一眼看懂）；② 必设 1 个贯穿全片的视觉符号/反差道具；③ 至少 1 次“误导→预期违背反转”；④ 100% 清除播音腔说教与 AI 黑话（潜台词短句、单场同框主角 ≤ 2 人）；⑤ 压抑→骤停→爆发→余韵的情绪曲线。（小说改编或 3 集以上连载同步建《连载记忆台账》，见 [advanced-production-craft.md](../../skills/ai-film-drama-creator/references/advanced-production-craft.md)）。
-3. **🚦 强制确认门（Gate 2）**：把故事发给用户，**必须暂停等待确认**（用户回复“通过”或提修改意见改定稿后，才进入第 3 关）。
+1. **《立项与导演定调卡》**（含去人名化色彩板）+ **可视化《情绪心电图（1–10 能量曲线）》**（明确标出蓄力低谷、0.5 秒静音骤停 Drop 与反转峰值，杜绝平推流水账）。
+2. **《完整故事与分场剧本》**：交稿前内部必须通过 **《好作品 5 维拔高门控》** + **《冷观众静音测试》**——① 黄金前 3 秒异常/冲突钩子（静音也能看懂）；② 必设 1 个贯穿全片的视觉符号/反差道具；③ 至少 1 次“误导→预期违背反转”；④ 100% 清除播音腔说教与 AI 黑话（潜台词短句、单场同框主角 ≤ 2 人）；⑤ 过山车情绪曲线。（小说改编或 3 集以上连载同步建《连载记忆台账》，见 [advanced-production-craft.md](../../skills/ai-film-drama-creator/references/advanced-production-craft.md)）。
+3. **🚦 强制确认门（Gate 2）**：把故事发给用户，**必须暂停等待确认**，确认后再进入第 3 关。
 
 ---
 
@@ -36,7 +36,7 @@ alwaysApply: false
 1. **全片锁定《全局风格锚点词》**（源自选定导演的物理光学/色板词，全剧逐字复用）。
 2. **人物角色三视图资产包**（唯一编号如 `@CH-01_林默`）：不可变外貌服装锚点 + **人物三视图提示词**（正面/侧面/背面全身，纯灰中性背景平光）+ 必要**情绪/战损派生图提示词**。
 3. **场景三视图资产包**（唯一编号如 `@SC-01_地铁车厢`）：**场景三视图提示词**（正面全景 + 侧面/反向机位 + 高角俯视布局，必要时派生白天/黑夜/异变子态）。
-4. **核心道具提示词 + 角色专属音色卡（Voice Profile）+ 标准本地文件命名清单**（若追求极致同色调低成本，可额外附 **3×3 九宫格连贯分镜图 Prompt**，见 [advanced-production-craft.md](../../skills/ai-film-drama-creator/references/advanced-production-craft.md)）。
+4. **核心道具提示词 + 角色专属音色卡（Voice Profile）+ 标准本地文件命名清单**（若追求极致同色调省成本，附 **3×3 九宫格连贯分镜图 Prompt**，见 [advanced-production-craft.md](../../skills/ai-film-drama-creator/references/advanced-production-craft.md)）。
 5. **🚦 强制确认门 & 看图审片（Gate 3）**：引导用户自行生成图片资产。**若用户上传图片，美术指导按 5 维审片标准（五官一致/服装统一/光影纯净/风格贴合/手部穿帮）验收，不合格直接给一键修图 Prompt**；确认资产备齐后再进第 4 关。
 
 ---
@@ -45,7 +45,7 @@ alwaysApply: false
 **⚠️ 防偷懒分批 & 审核预检铁律**：全片 ≤ 6 镜一次全量输出；超过 6 镜按每批 4–6 镜分批输出，**严禁缩写省略**；交稿前对所有 Prompt 自动执行 **审核风险词安全视觉转译**（见 [advanced-production-craft.md](../../skills/ai-film-drama-creator/references/advanced-production-craft.md)）。每一镜必须写满以下全部 7 项：
 
 ```markdown
-### 镜号 S0X｜时长 Xs｜[景别 · 角度 · 运镜]
+### 镜号 S0X｜时长 Xs｜[景别 · 角度 · 运镜]｜能级 X/10
 1. **调用资产**：显式列出本镜引用的全部资产编号（如 `@CH-01`、`@SC-01`、`@P-01`、`@S0X-1尾帧`）
 2. **生成方法与连戏策略**：精准指定连戏方法并说明衔接逻辑——
    `图生视频（I2V）` / `首帧参考` / `尾帧参考`（如继承上镜尾帧作本镜首帧，或锁定本镜终点图） / `首尾帧参考`（双图约束大幅转变或匹配剪辑） / `多图全能参考` / `文生视频（T2V，仅限无固定主角空镜）`（商业控本注明先 480P 样片试拍再高清渲染）
@@ -77,12 +77,13 @@ alwaysApply: false
 * **可选零依赖离线生产脚本（仅限带本地终端的 IDE/CLI 智能体，纯网页对话忽略）**：
   * [init_project.py](../../skills/ai-film-drama-creator/scripts/init_project.py)：一键建标准工作区目录与 `00_docs/project.json`；
   * [check_production.py](../../skills/ai-film-drama-creator/scripts/check_production.py)：确定性交叉校验资产编号零悬空、7 项完整性、审核违禁词预检与样片/高清预算估算；
-  * [export_deliverables.py](../../skills/ai-film-drama-creator/scripts/export_deliverables.py)：一键导出**深色交互式 HTML 分镜评审看板（可一键复制 Prompt）+ 剪映/PR 可直接导入的 UTF-8 `.srt` 字幕 + 时间线施工图**！
+  * [export_deliverables.py](../../skills/ai-film-drama-creator/scripts/export_deliverables.py)：一键导出 **电影级深色交互式 HTML 剧组工作台（含 SVG 情绪心电图、进度勾选、连戏筛选、一键复制整集批量包）+ UTF-8 `.srt` 字幕 + 时间线施工图 + 批量 Prompt 包**！
 
 ---
 
 ## 三、按需查阅的剧组参考资料库
 
+* [viral-recipes-and-signature-craft.md](../../skills/ai-film-drama-creator/references/viral-recipes-and-signature-craft.md) — **独家特色：10 大 2026 爆款题材一键配方卡（R01–R10）、情绪心电图与双导演 A/B 试味**。
 * [excellence-and-revision-protocol.md](../../skills/ai-film-drama-creator/references/excellence-and-revision-protocol.md) — **默认提案、5 维品质拔高、修改级联、看图审片、防偷懒分批与时间线施工图协议**。
 * [advanced-production-craft.md](../../skills/ai-film-drama-creator/references/advanced-production-craft.md) — **高阶工业工艺：3×3 九宫格分镜垫图法、平台审核安全视觉转译、冷观众静音测试与小说改编连载记忆**。
 * [crew-roles-and-sop.md](../../skills/ai-film-drama-creator/references/crew-roles-and-sop.md) — **虚拟剧组 8 岗职责、SOP-01~08 与异常打回矩阵**。

@@ -32,6 +32,11 @@
    * 收录王家卫、张艺谋、姜文、刁亦男/毕赣、徐克、丹尼斯·维伦纽瓦、诺兰、大卫·芬奇、韦斯·安德森、昆汀、新海诚、今敏、宫崎骏、国漫巅峰派——全部拆解为跨平台可直接复制的物理光学、构图与色值比例锚点词。
 4. **实测拆解 LibTV & 即梦 AI 公开爆款画布工作流**
    * 沉淀《长按放下》《过来人》《反相之地》《丧尸清道夫》真实节点拓扑（3 列/6 列画布结构、表情派生层、抽帧回流修图、480P 样片试拍、片段重拍、即梦短剧工作室五步法）。
+5. **🌟 独家 4 大特色功能（超越同类开源 Skill 的核心差异化）**
+   * **💓 情绪心电图 + 核心镜双导演 A/B 试味**：剧本与分镜自动附 1–10 能量曲线，并对核心 1 镜提供 Cut A / Cut B 双风格预览，零基础小白也能一眼盲选电影感！
+   * **🔥 10 大 2026 爆款题材一键配方卡（R01–R10）**：没灵感直接说“推荐个容易爆的”，一键套用中式志怪喜剧、规则怪谈、废土反差、古人开麦 MV、都市打脸爽剧等成熟爆款配方。
+   * **🎬 电影级深色交互 HTML 剧组工作台**：零依赖离线脚本一键导出——自带 **SVG 情绪心电图、每镜进度勾选（`localStorage` 持久化）、按连戏方法筛选、3×3 九宫格卡、一键复制整集批量 Prompt 包 + 剪映 UTF-8 `.srt` 字幕**！
+   * **📦 开箱即跑完整示范工程**：仓库自带 [`examples/demo-subway-13/`](./examples/demo-subway-13/)，克隆后双击 `05_export/storyboard-board.html` 5 秒体验满血剧组工作台！
 
 ---
 
@@ -85,8 +90,8 @@ cd ai-film-drama-creator-skill
 
 ### 方式五：无代码对话智能体平台（GPTs / 扣子 Coze / Dify / 豆包 / Gems / Kimi / 元宝）
 对于无法读取本地目录的网页端与国内智能体平台，直接使用 `adapters/` 下的两个开箱即用文件：
-* **系统提示词（System Prompt）**：直接复制粘贴 [`adapters/system-prompt-compact.md`](./adapters/system-prompt-compact.md)（约 2,500 字，完美适配各类 8K 字符限制的智能体配置框）。
-* **完整知识库文档（Knowledge Base）**：直接上传 [`adapters/system-prompt-full.md`](./adapters/system-prompt-full.md)（包含全部 8 份参考手册与示范案例），让你的智能体拥有 100% 满血能力！
+* **系统提示词（System Prompt）**：直接复制粘贴 [`adapters/system-prompt-compact.md`](./adapters/system-prompt-compact.md)（约 3,300 字符，完美适配各类 8K 字符限制的智能体配置框）。
+* **完整知识库文档（Knowledge Base）**：直接上传 [`adapters/system-prompt-full.md`](./adapters/system-prompt-full.md)（包含全部 11 份参考手册与示范案例），让你的智能体拥有 100% 满血能力！
 
 ---
 
@@ -98,6 +103,7 @@ ai-film-drama-creator-skill/
 │   └── ai-film-drama-creator/                  # 标准 Agent Skill 核心包（唯一真相源）
 │       ├── SKILL.md                            # 5 关主控 SOP + 7 项逐镜规范
 │       ├── references/
+│       │   ├── viral-recipes-and-signature-craft.md   # 独家：10 大爆款题材配方卡 + 情绪心电图 + 双导演 A/B 试味
 │       │   ├── excellence-and-revision-protocol.md    # 一句话默认提案、5维品质拔高、修改级联、看图审片与时间线施工图
 │       │   ├── advanced-production-craft.md           # 3×3 九宫格分镜、审核安全转译、冷观众测试与连载记忆
 │       │   ├── crew-roles-and-sop.md                  # 8 大剧组岗位职责 + SOP-01~08 + 打回矩阵
@@ -111,9 +117,11 @@ ai-film-drama-creator-skill/
 │       ├── scripts/                                   # 可选零依赖离线生产工具链（IDE/CLI 智能体专用）
 │       │   ├── init_project.py                        # 一键初始化剧组目录与 project.json
 │       │   ├── check_production.py                    # 资产零悬空/7项完整性/审核违禁词/预算预估确定性质检
-│       │   └── export_deliverables.py                 # 一键导出交互式 HTML 分镜看板 + 剪映 UTF-8 SRT 字幕 + 施工图
+│       │   └── export_deliverables.py                 # 一键导出交互式 HTML 剧组工作台 + UTF-8 SRT 字幕 + 批量 Prompt 包
 │       └── examples/
 │           └── sample-mini-project.md                 # 25 秒 AI 漫剧端到端完整交付样例
+├── examples/
+│   └── demo-subway-13/                                # 📦 开箱即跑完整示范工程（含 HTML 工作台 & 剪映 SRT 字幕）
 ├── .agents/skills.json                                # Antigravity / 通用 Agent 开箱自动发现清单
 ├── .claude-plugin/                                    # Claude Code 插件市场清单
 ├── .clawhub/manifest.json                             # OpenClaw / ClawHub 发行清单

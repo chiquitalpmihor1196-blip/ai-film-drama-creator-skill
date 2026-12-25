@@ -32,6 +32,15 @@ def build_starter_project(title: str, fmt: str, aspect: str, director_style: str
             "director_style": director_style,
             "color_palette": ["#141E22", "#1A4D3E", "#C82829"],
             "global_style_anchor": "写实成人向电影质感，高对比冷青阴影与猩红点缀光，锐利光影层次，无文字无水印",
+            "nine_grid_prompt": "引用@CH-01、@SC-01，3x3九宫格电影分镜设定图，统一冷青与猩红光影色温，无文字无编号……",
+            "packaging": {
+                "cover_prompt": "竖屏高点击封面图，强情绪反差特写，上方预留标题安全区……",
+                "titles": [
+                    "凌晨末班地铁显示13人，可我数遍车厢只有12个活人…",
+                    "千万别在末班地铁看车窗倒影！第13位乘客就在你身后",
+                    "一镜封神！用AI虚拟剧组手搓规则怪谈悬疑漫剧"
+                ]
+            },
         },
         "assets": [
             {
@@ -61,6 +70,7 @@ def build_starter_project(title: str, fmt: str, aspect: str, director_style: str
             {
                 "id": "S01",
                 "duration_sec": 4,
+                "emotion_score": 6,
                 "shot_spec": "特写 · 微仰拍 · 缓慢推近",
                 "assets": ["P-01", "SC-01"],
                 "method": "首帧参考（图生视频 I2V）｜先跑 480P 样片确认再高清渲染",
