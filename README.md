@@ -99,18 +99,25 @@ ai-film-drama-creator-skill/
 │       ├── SKILL.md                            # 5 关主控 SOP + 7 项逐镜规范
 │       ├── references/
 │       │   ├── excellence-and-revision-protocol.md    # 一句话默认提案、5维品质拔高、修改级联、看图审片与时间线施工图
+│       │   ├── advanced-production-craft.md           # 3×3 九宫格分镜、审核安全转译、冷观众测试与连载记忆
 │       │   ├── crew-roles-and-sop.md                  # 8 大剧组岗位职责 + SOP-01~08 + 打回矩阵
 │       │   ├── director-styles-and-color-palettes.md  # 14 位大师导演拍摄风格与色板
 │       │   ├── canvas-workflows-libtv-jimeng.md       # LibTV & 即梦爆款公开画布拆解
-│       │   ├── format-playbooks.md             # AI 漫剧 / 真人短剧 / AI 电影专项打法
-│       │   ├── character-scene-consistency.md  # 角色三视图、场景三视图与一致性工程
-│       │   ├── storyboard-and-prompt-guide.md  # 7 项分镜规范、连戏方法与 2026 工具适配
-│       │   ├── audio-editing-and-qa.md         # 四层声景、对口型三七法与剪辑去 AI 味
-│       │   └── troubleshooting-and-pitfalls.md # 新手高频翻车 3 步急救与合规避坑
+│       │   ├── format-playbooks.md                    # AI 漫剧 / 真人短剧 / AI 电影专项打法
+│       │   ├── character-scene-consistency.md         # 角色三视图、场景三视图与一致性工程
+│       │   ├── storyboard-and-prompt-guide.md         # 7 项分镜规范、连戏方法与 2026 工具适配
+│       │   ├── audio-editing-and-qa.md                # 四层声景、对口型三七法与剪辑去 AI 味
+│       │   └── troubleshooting-and-pitfalls.md        # 新手高频翻车 3 步急救与合规避坑
+│       ├── scripts/                                   # 可选零依赖离线生产工具链（IDE/CLI 智能体专用）
+│       │   ├── init_project.py                        # 一键初始化剧组目录与 project.json
+│       │   ├── check_production.py                    # 资产零悬空/7项完整性/审核违禁词/预算预估确定性质检
+│       │   └── export_deliverables.py                 # 一键导出交互式 HTML 分镜看板 + 剪映 UTF-8 SRT 字幕 + 施工图
 │       └── examples/
-│           └── sample-mini-project.md          # 25 秒 AI 漫剧端到端完整交付样例
-├── .claude-plugin/                             # Claude Code 插件市场清单
-├── adapters/                                   # Cursor / Windsurf / Copilot / AGENTS / GPTs / Coze 适配包
+│           └── sample-mini-project.md                 # 25 秒 AI 漫剧端到端完整交付样例
+├── .agents/skills.json                                # Antigravity / 通用 Agent 开箱自动发现清单
+├── .claude-plugin/                                    # Claude Code 插件市场清单
+├── .clawhub/manifest.json                             # OpenClaw / ClawHub 发行清单
+├── adapters/                                          # Cursor / Windsurf / Copilot / AGENTS / GPTs / Coze 适配包
 ├── scripts/
 │   ├── install.sh & install.ps1                # 跨平台一键安装脚本
 │   ├── build-adapters.py                       # 一键同步生成全平台适配文件

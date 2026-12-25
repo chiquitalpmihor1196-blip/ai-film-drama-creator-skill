@@ -1,0 +1,19 @@
+{
+  "name": "ai-film-drama-creator",
+  "version": "1.2.0",
+  "description": "AI Film / Short Drama / Comic Drama Virtual Film Crew (AI影视虚拟剧组) — 8 crew roles, 5-gate Proposal-First SOP, 14 directors' visual styles & color palettes, 9-grid storyboard workflow, LibTV/Jimeng canvas dissections, and offline HTML board & SRT export tools.",
+  "license": "MIT",
+  "skills": [
+    "skills/ai-film-drama-creator"
+  ],
+  "tags": [
+    "ai-video",
+    "ai-film",
+    "short-drama",
+    "comic-drama",
+    "storyboard",
+    "seedance",
+    "libtv",
+    "jimeng"
+  ]
+}

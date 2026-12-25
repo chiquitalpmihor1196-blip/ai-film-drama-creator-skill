@@ -87,16 +87,29 @@ def validate() -> list[str]:
             if not resolved.exists():
                 errors.append(f"Broken relative link in {md_file.relative_to(ROOT)}: {target}")
 
-    # Verify Claude plugin JSON files
-    for rel in [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"]:
+    # Verify distribution manifests (Claude Code, Antigravity/.agents, OpenClaw/ClawHub)
+    for rel in [
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json",
+        ".agents/skills.json",
+        ".clawhub/manifest.json",
+    ]:
         p = ROOT / rel
         if not p.exists():
-            errors.append(f"Missing plugin manifest: {rel}")
+            errors.append(f"Missing distribution manifest: {rel}")
         else:
             try:
                 json.loads(p.read_text(encoding="utf-8"))
             except json.JSONDecodeError as exc:
                 errors.append(f"Invalid JSON in {rel}: {exc}")
+
+    # Verify bundled Python helper scripts compile cleanly
+    import py_compile
+    for py_file in (SKILL_DIR / "scripts").glob("*.py"):
+        try:
+            py_compile.compile(str(py_file), doraise=True)
+        except py_compile.PyCompileError as exc:
+            errors.append(f"Syntax error in bundled script {py_file.name}: {exc}")
 
     return errors
 
@@ -113,11 +126,12 @@ def main() -> int:
     fm, body = parse_frontmatter(text)
     ref_count = len(list((SKILL_DIR / "references").glob("*.md")))
     ex_count = len(list((SKILL_DIR / "examples").glob("*.md")))
+    scr_count = len(list((SKILL_DIR / "scripts").glob("*.py")))
     print("Validation PASSED!")
     print(f"  Skill name        : {fm['name']}")
     print(f"  Description chars : {len(fm['description'])} / 1024")
     print(f"  SKILL.md lines    : {len(body.splitlines())} / 500")
-    print(f"  Bundled files     : {ref_count} references + {ex_count} examples")
+    print(f"  Bundled files     : {ref_count} references + {ex_count} examples + {scr_count} scripts")
     return 0
 
 
