@@ -17,6 +17,7 @@ compatibility: >-
   Cline, and any SKILL.md-compatible agent. Pure markdown; no host-specific
   runtime dependencies required.
 metadata:
+  author: "李轶喆"
   version: "1.3.0"
   category: "ai-filmmaking"
   languages: "zh-CN, en"

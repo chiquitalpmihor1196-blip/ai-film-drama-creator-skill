@@ -3,11 +3,12 @@
 > **一句话说清你想拍什么，AI 立刻拉起一套 8 岗协同的虚拟剧组**：从立项摸底 → 故事确认 → 角色三视图 & 场景三视图提示词 → 导演逻辑逐秒分镜与 7 项规范提示词 → 后期剪辑调色指导，端到端全自动陪跑。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Author](https://img.shields.io/badge/Author-%E6%9D%8E%E8%BD%B6%E5%96%86-000000.svg)](https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/)
 [![Agent Skills Standard](https://img.shields.io/badge/Agent%20Skills-agentskills.io-green.svg)](https://agentskills.io)
 [![Compatible Agents](https://img.shields.io/badge/Works%20With-70%2B%20AI%20Agents-orange.svg)](#-支持的所有智能体与安装方式)
-[![Live Showcase](https://img.shields.io/badge/Live%20Website-GitHub%20Pages-f0b429.svg)](https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/)
+[![Live Showcase](https://img.shields.io/badge/Live%20Website-GitHub%20Pages-0071e3.svg)](https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/)
 
-🌐 **在线官网与交互分镜工作台**：[https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/](https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/) ｜ [中文文档](./README.md) ｜ [English README](./README.en.md)
+✍️ **作者 / 出品人**：**李轶喆** ｜ 🌐 **在线官网与交互分镜工作台**：[https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/](https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/) ｜ [中文文档](./README.md) ｜ [English README](./README.en.md)
 
 ---
 

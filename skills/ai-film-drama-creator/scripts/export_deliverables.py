@@ -560,7 +560,7 @@ def export_html_board(project: dict, assets: list[dict], shots: list[dict], proj
   <section class="hero-panel">
     <div class="lut-bar">{lut_strip}</div>
     <div class="hero-body">
-      <div class="panel-kicker">VIRTUAL FILM CREW · PRO WORKBENCH</div>
+      <div class="panel-kicker">VIRTUAL FILM CREW · PRO WORKBENCH · BY 李轶喆</div>
       <h1>{esc(str(project.get('title', '未命名作品')))}</h1>
       <div class="meta-line">{esc(str(project.get('format', '')))} ｜ {esc(str(project.get('aspect_ratio', '')))} ｜ 导演风格：{esc(str(project.get('director_style', '')))}</div>
       <div class="meta-line">目标受众：{esc(str(project.get('audience', '')))}</div>
@@ -597,6 +597,11 @@ def export_html_board(project: dict, assets: list[dict], shots: list[dict], proj
   </section>
 
   {pkg_html}
+
+  <footer style="margin-top:44px;padding-top:20px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--font-mono);font-size:11px;color:var(--dim);">
+    <span>DESIGNED &amp; AUTHORED BY 李轶喆 · AI FILM CREATOR PRO</span>
+    <span><a href="./index.html" style="color:var(--muted);">返回官网</a> · MIT OPEN SOURCE</span>
+  </footer>
 
   <textarea id="batchSource" style="position:absolute;left:-9999px;">{batch_pack}</textarea>
 </main>

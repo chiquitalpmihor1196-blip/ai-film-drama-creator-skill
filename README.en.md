@@ -3,10 +3,11 @@
 > Turn any AI agent into an **8-role Virtual Film Crew** for producing **AI Movies**, **AI Live-Action Short Dramas**, and **AI Comic Dramas / Motion Comics** — from intake interview to story confirmation, 3-view character & scene turnaround prompts, second-by-second director storyboards, and final editing guidance.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Author](https://img.shields.io/badge/Author-%E6%9D%8E%E8%BD%B6%E5%96%86-000000.svg)](https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/)
 [![Agent Skills Standard](https://img.shields.io/badge/Agent%20Skills-agentskills.io-green.svg)](https://agentskills.io)
 [![Compatible Agents](https://img.shields.io/badge/Works%20With-70%2B%20AI%20Agents-orange.svg)](#-installation-works-across-all-agents)
 
-[中文文档](./README.md) | [English README](./README.en.md)
+✍️ **Author & Creator**: **李轶喆** | 🌐 **Live Showcase**: [GitHub Pages](https://chiquitalpmihor1196-blip.github.io/ai-film-drama-creator-skill/) | [中文文档](./README.md) | [English README](./README.en.md)
 
 ---
 
