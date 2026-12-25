@@ -98,7 +98,8 @@ ai-film-drama-creator-skill/
 │   └── ai-film-drama-creator/                  # 标准 Agent Skill 核心包（唯一真相源）
 │       ├── SKILL.md                            # 5 关主控 SOP + 7 项逐镜规范
 │       ├── references/
-│       │   ├── crew-roles-and-sop.md           # 8 大剧组岗位职责 + SOP-01~08 + 打回矩阵
+│       │   ├── excellence-and-revision-protocol.md    # 一句话默认提案、5维品质拔高、修改级联、看图审片与时间线施工图
+│       │   ├── crew-roles-and-sop.md                  # 8 大剧组岗位职责 + SOP-01~08 + 打回矩阵
 │       │   ├── director-styles-and-color-palettes.md  # 14 位大师导演拍摄风格与色板
 │       │   ├── canvas-workflows-libtv-jimeng.md       # LibTV & 即梦爆款公开画布拆解
 │       │   ├── format-playbooks.md             # AI 漫剧 / 真人短剧 / AI 电影专项打法
